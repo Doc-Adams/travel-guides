@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solstice Ghosts of the Kinney — Kinniconick Creek Winter Musky Guide</title>
+<meta name="description" content="Targeting native Ohio muskellunge in the cold, timber-choked pools of Lewis County’s Kinniconick Creek during late December and early January.">
+<meta name="theme-color" content="#14302A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2314302A'/%3E%3Cpath d='M16 4.5 19.2 16 16 27.5 12.8 16Z' fill='%23E2A86B'/%3E%3Cpath d='M4.5 16 16 12.8 27.5 16 16 19.2Z' fill='%23F6F2EA'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('tg-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root {
+  --paper:#F6F2EA; --paper-2:#EFE9DD; --card:#FFFDF9; --ink:#1B2420; --muted:#5C665F; --line:#E1D9CA;
+  --forest:#14302A; --forest-2:#1E463B; --slate:#23414F; --amber:#C27D38; --amber-2:#E2A86B; --amber-ink:#8A5320;
+  --shadow:0 1px 2px rgba(20,48,42,.05), 0 10px 30px -18px rgba(20,48,42,.35);
+  --shadow-h:0 2px 4px rgba(20,48,42,.06), 0 22px 44px -20px rgba(20,48,42,.45);
+  --serif:'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif; --sans:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper:#0F1715; --paper-2:#15201D; --card:#172320; --ink:#ECE7DC; --muted:#A6B0A9; --line:#2A3A35;
+  --forest:#0B1412; --forest-2:#122420; --amber-ink:#E2A86B;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+  --shadow-h:0 2px 4px rgba(0,0,0,.35), 0 22px 44px -20px rgba(0,0,0,.9);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.55; }
+img, svg { max-width:100%; }
+a { color:inherit; }
+.wrap { width:min(1180px, calc(100% - 40px)); margin-inline:auto; }
+.skip { position:absolute; left:-9999px; } .skip:focus { left:12px; top:12px; background:#fff; padding:8px 12px; z-index:99; }
+
+/* Top bar */
+.topbar { position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter:saturate(160%) blur(12px); border-bottom:1px solid var(--line); }
+.topbar .wrap { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:62px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--serif); font-weight:700; font-size:1.15rem; letter-spacing:-.01em; }
+.brand svg { width:28px; height:28px; flex:none; }
+.brand small { font-family:var(--sans); font-weight:600; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--amber-ink); display:block; line-height:1; margin-bottom:2px; }
+.topnav { display:flex; align-items:center; gap:8px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:999px; padding:9px 16px; font:600 .9rem/1 var(--sans); text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease; white-space:nowrap; }
+.btn:focus-visible, .pill:focus-visible, .theme-toggle:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.btn-primary { background:var(--forest); color:#F8F4EC; }
+.btn-primary:hover { background:var(--forest-2); transform:translateY(-1px); }
+[data-theme="dark"] .btn-primary { background:var(--amber); color:#14201C; }
+.btn-ghost { border-color:var(--line); background:var(--card); color:var(--ink); }
+.btn-ghost:hover { border-color:var(--amber); color:var(--amber-ink); transform:translateY(-1px); }
+.btn svg { width:16px; height:16px; }
+.theme-toggle { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); display:inline-grid; place-items:center; cursor:pointer; }
+.theme-toggle svg { width:18px; height:18px; }
+.theme-toggle .moon { display:none; } [data-theme="dark"] .theme-toggle .moon { display:block; } [data-theme="dark"] .theme-toggle .sun { display:none; }
+.back { font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px; color:var(--ink); padding:8px 4px; }
+.back:hover { color:var(--amber-ink); }
+
+/* Home hero */
+.hero-home { position:relative; overflow:hidden; background:var(--forest); color:#F4EFE5; isolation:isolate; }
+.hero-home .bg { position:absolute; inset:0; z-index:-2; background:url('./assets/hero-home.jpg') center 55%/cover no-repeat; opacity:.42; filter:saturate(.8); }
+.hero-home::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(100deg, rgba(12,30,26,.94) 0%, rgba(15,38,33,.82) 45%, rgba(20,48,42,.55) 100%); }
+.hero-home .wrap { padding:84px 0 64px; position:relative; }
+.kicker { font:700 .74rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--amber-2); }
+.hero-home h1 { font-family:var(--serif); font-weight:700; font-size:clamp(2.8rem, 7vw, 5.2rem); line-height:.98; letter-spacing:-.025em; margin:16px 0 18px; }
+.hero-home h1 em { font-style:italic; color:var(--amber-2); }
+.hero-home p.lead { max-width:620px; font-size:clamp(1.02rem, 1.6vw, 1.2rem); color:#D9E2DC; margin:0 0 26px; }
+.hero-meta { display:flex; flex-wrap:wrap; gap:10px 22px; font-size:.9rem; color:#C9D6CF; }
+.hero-meta span { display:inline-flex; align-items:center; gap:8px; }
+.hero-meta b { color:#fff; font-weight:700; }
+.topo { position:absolute; right:-60px; bottom:-80px; width:520px; opacity:.22; pointer-events:none; }
+
+/* Filters */
+.toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:52px 0 22px; }
+.toolbar h2 { font-family:var(--serif); font-size:1.9rem; margin:0; letter-spacing:-.015em; }
+.toolbar .sub { color:var(--muted); margin:4px 0 0; font-size:.95rem; }
+.pills { display:flex; gap:8px; flex-wrap:wrap; }
+.pill { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:9px 15px; font:600 .88rem/1 var(--sans); cursor:pointer; transition:all .18s ease; }
+.pill:hover { border-color:var(--amber); }
+.pill[aria-pressed="true"] { background:var(--forest); border-color:var(--forest); color:#F8F4EC; }
+[data-theme="dark"] .pill[aria-pressed="true"] { background:var(--amber); border-color:var(--amber); color:#14201C; }
+
+/* Cards */
+.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; padding-bottom:70px; }
+.card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.card:hover { transform:translateY(-4px); box-shadow:var(--shadow-h); border-color:color-mix(in srgb, var(--amber) 55%, var(--line)); }
+.card[hidden] { display:none; }
+.card .art { position:relative; display:block; aspect-ratio: 1100 / 300; overflow:hidden; background:var(--forest); }
+.card .art img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+.card:hover .art img { transform:scale(1.035); }
+.card .art.photo { aspect-ratio: 1100 / 300; }
+.card .chip { position:absolute; left:14px; top:14px; background:rgba(255,253,249,.94); color:#14302A; font:700 .68rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; padding:7px 10px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.card .body { padding:20px 22px 22px; display:flex; flex-direction:column; flex:1; }
+.card .place { font:700 .7rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--amber-ink); margin-bottom:8px; }
+.card h3 { font-family:var(--serif); font-size:1.5rem; line-height:1.12; letter-spacing:-.012em; margin:0 0 10px; }
+.card h3 a { text-decoration:none; }
+.card h3 a:hover { color:var(--amber-ink); }
+.card p.hook { margin:0 0 16px; color:var(--muted); font-size:.95rem; }
+.facts { list-style:none; margin:0 0 20px; padding:14px 0 0; border-top:1px dashed var(--line); display:grid; gap:9px; }
+.facts li { display:grid; grid-template-columns: 14px 1fr; gap:9px; align-items:start; font-size:.88rem; }
+.facts li::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--amber); margin-top:.5em; }
+.facts b { display:block; font-weight:700; color:var(--ink); }
+.facts span { color:var(--muted); }
+.card .actions { margin-top:auto; display:flex; gap:10px; }
+.card .actions .btn { flex:1; }
+
+/* Footer */
+.site-foot { border-top:1px solid var(--line); background:var(--paper-2); }
+.site-foot .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:26px 0; color:var(--muted); font-size:.88rem; }
+.site-foot a { color:var(--ink); font-weight:600; text-decoration:none; }
+.site-foot a:hover { color:var(--amber-ink); }
+
+/* Guide pages */
+.guide-head { background:var(--paper-2); border-bottom:1px solid var(--line); }
+.guide-head .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 0; font-size:.9rem; }
+.crumbs { color:var(--muted); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.crumbs a { text-decoration:none; font-weight:600; color:var(--ink); }
+.crumbs a:hover { color:var(--amber-ink); }
+.crumbs .sep { opacity:.5; }
+.guide-shell { padding:34px 0 60px; }
+.guide-frame { width:min(1040px, calc(100% - 32px)); margin-inline:auto; background:#fff; border-radius:14px; overflow:hidden; box-shadow:var(--shadow-h); border:1px solid var(--line); }
+.guide-doc { width:100% !important; background:#fff; }
+.guide-end { width:min(1040px, calc(100% - 32px)); margin:26px auto 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; }
+
+@media (max-width: 980px) { .grid { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width: 660px) {
+  .wrap { width:calc(100% - 28px); }
+  .grid { grid-template-columns:1fr; gap:20px; }
+  .hero-home .wrap { padding:56px 0 46px; }
+  .topo { display:none; }
+  .toolbar { margin-top:36px; }
+  .topbar .wrap { min-height:56px; }
+  .btn { padding:9px 13px; font-size:.85rem; }
+  .guide-shell { padding:16px 0 40px; }
+  .guide-frame { width:calc(100% - 16px); border-radius:10px; }
+  .guide-end { width:calc(100% - 16px); }
+  .nav-label-long { display:none; }
+}
+@media print { .topbar, .guide-head, .guide-end, .site-foot { display:none !important; } .guide-shell { padding:0; } .guide-frame { box-shadow:none; border:0; width:100%; } }
+
+/* ---- original guide styles (scoped) ---- */
+.guide-doc, .guide-doc *, .guide-doc *::before, .guide-doc *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.guide-doc { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; color: #222629; background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size:10.19pt; line-height: 1.38; }
+.guide-doc .page { width: 8.5in; height: 11in; padding: 0.42in 0.5in 0.56in 0.5in; position: relative; overflow: hidden; page-break-after: always; background: #ffffff; }
+.guide-doc .page:last-child { page-break-after: auto; }
+.guide-doc .masthead { display: flex; justify-content: space-between; align-items: baseline; font-size:8.78pt; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #2E5345; padding-bottom: 4px; border-bottom: 2px solid #1B3038; margin-bottom: 2.5px; }
+.guide-doc .masthead-subrule { border-top: 0.75px solid #8C4A27; margin-bottom: 9px; }
+.guide-doc .title-block { margin-bottom: 9px; }
+.guide-doc .kicker { font-size:9.03pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8C4A27; margin-bottom: 2px; }
+.guide-doc h1 { font-family: Georgia, 'Liberation Serif', 'DejaVu Serif', serif; font-size:28.67pt; line-height: 1.06; color: #1B3038; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 4px; }
+.guide-doc .deck { font-family: Georgia, 'Liberation Serif', 'DejaVu Serif', serif; font-style: italic; font-size:11.96pt; line-height: 1.32; color: #465359; margin-bottom: 4px; }
+.guide-doc .byline { font-size:8.78pt; color: #5C686E; letter-spacing: 0.03em; text-transform: uppercase; }
+.guide-doc .byline strong { color: #1B3038; }
+.guide-doc .hero-figure { margin-bottom: 11px; }
+.guide-doc .hero-img-wrap { width: 100%; height: 2.38in; overflow: hidden; border-radius: 3px; border: 0.75px solid #D5DBD8; background: #1B3038; }
+.guide-doc .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+.guide-doc .caption { font-size:8.85pt; line-height: 1.3; color: #505B61; margin-top: 3.5px; padding-left: 6px; border-left: 2px solid #8C4A27; }
+.guide-doc .caption em { font-style: italic; }
+.guide-doc .two-col { display: flex; gap: 0.28in; }
+.guide-doc .col { flex: 1; }
+.guide-doc h2 { font-family: Georgia, 'Liberation Serif', 'DejaVu Serif', serif; font-size:13.05pt; color: #1B3038; font-weight: 700; margin-top: 8px; margin-bottom: 3.5px; padding-bottom: 2px; border-bottom: 1px solid #D8DFDC; }
+.guide-doc .col > h2:first-child { margin-top: 0; }
+.guide-doc p { margin-bottom: 5.5px; text-align: justify; hyphens: auto; }
+.guide-doc .dropcap::first-letter { font-family: Georgia, 'Liberation Serif', serif; float: left; font-size:31.72pt; line-height: 0.84; padding-right: 5px; padding-top: 2px; color: #1B3038; font-weight: 700; }
+.guide-doc .access-list { list-style: none; margin: 3px 0 6px 0; }
+.guide-doc .access-list li { font-size:9.70pt; line-height: 1.34; margin-bottom: 3.5px; padding-left: 9px; position: relative; text-align: left; }
+.guide-doc .access-list li::before { content: "▪"; color: #8C4A27; position: absolute; left: 0; top: 0; }
+.guide-doc .access-list strong { color: #1B3038; }
+.guide-doc .pullquote { background: #F4F6F5; border-left: 3.5px solid #2E5345; padding: 6.5px 9px; margin-top: 5px; border-radius: 0 3px 3px 0; }
+.guide-doc .pullquote-label { font-size:8.30pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #2E5345; margin-bottom: 1.5px; }
+.guide-doc .pullquote p { font-family: Georgia, 'Liberation Serif', serif; font-style: italic; font-size:9.88pt; line-height: 1.34; color: #1B3038; margin-bottom: 0; text-align: left; }
+.guide-doc .p2-top { display: flex; gap: 0.24in; margin-bottom: 7px; }
+.guide-doc .p2-left { flex: 1.34; }
+.guide-doc .p2-right { flex: 0.96; display: flex; flex-direction: column; gap: 7px; }
+.guide-doc .tactic-list { list-style: none; margin: 3px 0 6px 0; }
+.guide-doc .tactic-list li { font-size:9.88pt; line-height: 1.35; margin-bottom: 4px; padding-left: 9px; position: relative; text-align: justify; }
+.guide-doc .tactic-list li::before { content: "▸"; color: #2E5345; font-weight: 700; position: absolute; left: 0; top: 0; }
+.guide-doc .tactic-list strong { color: #1B3038; }
+.guide-doc .photo-card { background: #F9FAF9; border: 0.75px solid #D5DBD8; border-radius: 3px; padding: 4.5px; }
+.guide-doc .photo-card .img-box { width: 100%; overflow: hidden; border-radius: 2px; }
+.guide-doc .photo-card .img-box.underwater { height: 1.40in; }
+.guide-doc .photo-card .img-box.specimen { height: 0.78in; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 3px 6px; }
+.guide-doc .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.guide-doc .photo-card .img-box.specimen img { object-fit: contain; }
+.guide-doc .photo-card .caption { margin-top: 3.5px; font-size:8.48pt; line-height: 1.28; border-left: 2px solid #2E5345; padding-left: 5px; }
+.guide-doc .table-section { margin-bottom: 6px; }
+.guide-doc .table-header-bar { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3.5px; }
+.guide-doc .table-title { font-family: Georgia, 'Liberation Serif', serif; font-size:12.93pt; font-weight: 700; color: #1B3038; }
+.guide-doc .table-subtitle { font-size:8.42pt; text-transform: uppercase; letter-spacing: 0.08em; color: #8C4A27; font-weight: 700; }
+.guide-doc table.stats-table { width: 100%; border-collapse: collapse; font-size:9.09pt; line-height: 1.28; font-variant-numeric: tabular-nums; border: 0.75px solid #C8D1CE; }
+.guide-doc table.stats-table thead th { background: #1B3038; color: #ffffff; font-weight: 700; text-align: left; padding: 4px 6.5px; font-size:8.54pt; letter-spacing: 0.06em; text-transform: uppercase; }
+.guide-doc table.stats-table tbody td { padding: 2.7px 6.5px; border-bottom: 0.5px solid #DCE3E0; vertical-align: top; }
+.guide-doc table.stats-table tbody tr:nth-child(even) { background: #F6F8F7; }
+.guide-doc table.stats-table tbody tr:last-child td { border-bottom: none; }
+.guide-doc table.stats-table td.metric { font-weight: 700; color: #1B3038; width: 25%; }
+.guide-doc table.stats-table td.val { color: #222629; width: 54%; }
+.guide-doc table.stats-table td.src { color: #556066; font-size:8.48pt; width: 21%; }
+.guide-doc .callout-strip { background: #F7F5F0; border: 0.75px solid #DDD6C8; border-top: 2.5px solid #8C4A27; border-radius: 0 0 3px 3px; padding: 5.5px 9px; margin-bottom: 5px; }
+.guide-doc .callout-strip-title { font-family: Georgia, 'Liberation Serif', serif; font-size:10.98pt; font-weight: 700; color: #1B3038; margin-bottom: 2.5px; }
+.guide-doc .strip-grid { display: flex; gap: 13px; }
+.guide-doc .strip-col { flex: 1; font-size:9.09pt; line-height: 1.32; color: #2C3337; }
+.guide-doc .strip-col strong { display: block; font-size:8.42pt; text-transform: uppercase; letter-spacing: 0.07em; color: #8C4A27; margin-bottom: 1.5px; }
+.guide-doc .sources { font-size:8.23pt; line-height: 1.3; color: #5B666C; border-top: 0.75px solid #D5DBD8; padding-top: 4px; }
+.guide-doc .sources strong { color: #1B3038; }
+.guide-doc .page-footer { position: absolute; bottom: 0.28in; left: 0.5in; right: 0.5in; display: flex; justify-content: space-between; font-size:8.54pt; color: #6B777D; border-top: 0.5px solid #DCE3E0; padding-top: 3.5px; }
+/* ---- responsive overrides ---- */
+
+.guide-doc .page { width:100% !important; height:auto !important; min-height:0 !important; overflow:visible !important; padding-bottom:0 !important; }
+.guide-doc .page + .page { border-top:1px solid #DCE3E0; }
+.guide-doc .page-footer { position:static !important; margin:18px 0.5in 0 !important; padding-bottom:14px !important; }
+.guide-doc img { max-width:100%; }
+.guide-doc .hero-img-wrap img { width:100%; height:auto; display:block; }
+@media (max-width: 760px) {
+  .guide-doc .two-col { grid-template-columns:1fr !important; display:grid !important; }
+  .guide-doc .p2-top, .guide-doc .p2-layout { display:block !important; }
+  .guide-doc .strip-grid { flex-direction:column !important; }
+}
+@media (max-width: 600px) {
+  .guide-doc .page { padding-left:0 !important; padding-right:0 !important; }
+  .guide-doc .masthead, .guide-doc .title-block, .guide-doc .hero-figure, .guide-doc .two-col, .guide-doc .p2-top, .guide-doc .table-section, .guide-doc .callout-strip, .guide-doc .sources { margin-left:16px !important; margin-right:16px !important; }
+  .guide-doc .page-footer { margin-left:16px !important; margin-right:16px !important; flex-wrap:wrap; gap:4px 12px; }
+  .guide-doc .masthead { flex-wrap:wrap; gap:4px 12px; }
+  .guide-doc table.stats-table { min-width:600px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap"><a class="back" href="./index.html"><span aria-hidden="true">←</span> All Travel Guides</a><nav class="topnav" aria-label="Site"><a class="btn btn-ghost" href="./pdfs/kinniconick-creek-winter-musky-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="nav-label-long">Download Printable </span>PDF</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav></div></header>
+<div class="guide-head"><div class="wrap">
+  <div class="crumbs"><a href="./index.html">Travel Guides</a><span class="sep">/</span><span>Musky Fishing · Kentucky</span><span class="sep">/</span><span>Kinniconick Creek · Kentucky</span></div>
+  <a class="btn btn-primary" href="./pdfs/kinniconick-creek-winter-musky-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Printable PDF</a>
+</div></div>
+<main id="main" class="guide-shell">
+  <article class="guide-frame"><div class="guide-doc guide-kinn">
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <div class="masthead">
+    <span>Appalachian Waterways &middot; Winter Field Journal</span>
+    <span>Lewis County, Kentucky &middot; Late Dec &ndash; Early Jan</span>
+  </div>
+  <div class="masthead-subrule"></div>
+
+  <div class="title-block">
+    <div class="kicker">Winter Stream Feature &middot; Native Muskellunge</div>
+    <h1>Solstice Ghosts of the Kinney</h1>
+    <div class="deck">Targeting native Ohio muskellunge in the cold, timber-choked pools of Lewis County&rsquo;s Kinniconick Creek during late December and early January.</div>
+    <div class="byline"><strong>Field Guide &amp; Hydrology Brief</strong> &nbsp;|&nbsp; Verified with KDFWR, USGS &amp; NOAA Climate Data</div>
+  </div>
+
+  <figure class="hero-figure">
+    <div class="hero-img-wrap">
+      <img src="./assets/kinniconick-winter-hero.jpg" alt="Editorial illustration of late-December winter musky fishing on a wooded northeastern Kentucky creek">
+    </div>
+    <figcaption class="caption">
+      <em>Editorial illustration depicting late-December conditions along a wooded northeastern Kentucky musky creek:</em> bare sycamores, frost-dusted limestone gravel bars, and slow, root-wad pools where cold-water predators conserve energy.
+    </figcaption>
+  </figure>
+
+  <div class="two-col">
+    <div class="col">
+      <h2>A Native Stronghold in Lewis County</h2>
+      <p class="dropcap">Carving 51.1 miles through the forested hills of Lewis County before meeting the Ohio River at Garrison, Kinniconick Creek&mdash;known locally as &ldquo;the Kinney&rdquo;&mdash;is one of Kentucky&rsquo;s most storied small-water musky fisheries. Along with Tygarts Creek and the Little Sandy River, the Kentucky Department of Fish and Wildlife Resources (KDFWR) recognizes Kinniconick as one of eastern Kentucky&rsquo;s three legendary native muskellunge streams, harboring the native Ohio muskellunge (<em>Esox masquinongy ohioensis</em>).</p>
+      <p>Draining 201 square miles above the historic USGS monitoring site at Tannery (10.2 river miles upstream from the mouth), the creek winds past Kinniconick and Camp Dix, gathering flow from Laurel Fork, Trace Creek, McDowells Creek, and Mill Pond Creek. Its tier-and-basin profile alternates between shallow limestone riffles and long, deep, boulder-lined pools choked with fallen sycamores&mdash;classic ambush habitat.</p>
+
+      <h2>The Late-December &amp; Early-January Window</h2>
+      <p>By the winter solstice, summer paddlers have vanished and Lewis County enters its coldest stretch. NOAA 1991&ndash;2020 normals for nearby Maysville show average daily highs dropping from 45.3&deg;F in December to 41.2&deg;F in January, with overnight lows falling from 27.7&deg;F to 22.8&deg;F and 22 to 24 freezing nights per month (Warnock normals, 18 miles from Vanceburg, run roughly 1&deg;F warmer). Creek water temperatures typically settle into the high 30s to low 40s &deg;F.</p>
+      <p>Winter precipitation averages 4.10 inches in December and 3.64 inches in January. Rainstorms quickly swell and stain the watershed; experienced anglers target the clearing, falling hydrograph two to four days post-rain, or mild overcast afternoons between Arctic fronts when subtle warming stirs forage along dark rock edges.</p>
+    </div>
+
+    <div class="col">
+      <h2>Where Winter Muskies Stage</h2>
+      <p>When water temperatures dip near 40&deg;F, a creek musky&rsquo;s metabolism slows sharply. Fish vacate brisk summer runs and shallow riffle heads, sliding into the deepest, slowest bends of Kinniconick&rsquo;s pools. The highest-percentage winter water pairs depth (five feet or more) with slack current and heavy overhead cover.</p>
+      <p>Work methodically around undercut sycamore root wads, submerged logjams that deflect main-channel current, deep outside-bend rock ledges, and soft tailout eddies just above riffle crests. In the lowest two miles above Garrison, Ohio River backwater widens and deepens the channel, forming dependable winter holes even when upper shoals run thin.</p>
+
+      <h2>Public Access &amp; Float Logistics</h2>
+      <p>KDFWR maps 31.5 river miles of public float water across four Lewis County access sites. Short winter daylight (~9.5 hours) favors compact trips over full-day floats:</p>
+      <ul class="access-list">
+        <li><strong>Leatherwood Branch Park Access:</strong> 7.5 mi south of Vanceburg off KY-59/KY-344; paved lot, carry-down launch (13.1 mi to Puncheon/Pipe Lick).</li>
+        <li><strong>McDowells Creek Park Access:</strong> Off Payton Rd, 3+ mi SW of Garrison; gravel carry-down for canoes/kayaks (1.6 mi to Mill Pond Creek).</li>
+        <li><strong>Mill Pond Creek Access:</strong> Off Kinney Rd (KY-1306), 2 mi SW of Garrison; single-lane gravel ramp (2.7 mi float to Garrison Ramp).</li>
+        <li><strong>Garrison Ramp:</strong> Two-lane concrete ramp off KY-8 near the Ohio River mouth; best winter launch for kayaks or small john boats working lower pools.</li>
+      </ul>
+
+      <div class="pullquote">
+        <div class="pullquote-label">Hydrology Note &middot; Proxy Gage</div>
+        <p>&ldquo;Because Kinniconick Creek has no active real-time stream gage, KDFWR uses the USGS Tygarts Creek gage at Greenup&mdash;target 2.5 to 3.5 feet (50&ndash;130 cfs) for safe winter boating and fishing.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Kinniconick Creek Winter Musky Guide &middot; Lewis County, Kentucky</span>
+    <span>Page 1 of 2</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+  <div class="masthead">
+    <span>Solstice Ghosts of the Kinney</span>
+    <span>Winter Tactics, Verified Data &amp; Regulations</span>
+  </div>
+  <div class="masthead-subrule"></div>
+
+  <div class="p2-top">
+    <div class="p2-left">
+      <h2 style="margin-top:0;">Cold-Water Presentations</h2>
+      <p>In 38&deg;F&ndash;44&deg;F water, muskies rarely chase fast surface baits or burned bucktails. Winter success on Kinniconick Creek hinges on keeping a high-profile meal lingering inside the strike zone long enough to trigger an opportunistic ambush:</p>
+      <ul class="tactic-list">
+        <li><strong>Suspending Jerkbaits &amp; Twitchbaits (6&Prime;&ndash;8&Prime;):</strong> The winter creek staple. Cast tight to submerged timber or deep bank eddies, impart two short, sharp downward pops, and pause dead-still for 3 to 6 seconds. Strikes often feel like quiet heaviness during the hang.</li>
+        <li><strong>Soft Plastics &amp; Heavy Jigs (1&ndash;2 oz):</strong> Weighted paddle-tail swimbaits, rubber shads, and bulky hair or silicone jigs with twin-tail trailers excel when crawled slowly along pool bottoms, ledges, and deep root-wad pockets.</li>
+        <li><strong>Glide Baits &amp; Slow-Rolled Spinnerbaits:</strong> When winter runoff adds a foot of stain, slow side-to-side gliders or single-blade Colorado spinnerbaits rolled just above submerged wood give lethargic predators a steady vibration target without demanding a long chase.</li>
+      </ul>
+
+      <h2>Stewardship &amp; Catch-and-Release</h2>
+      <p>Under Kentucky&rsquo;s statewide stream rule (301 KAR 1:201), Kinniconick Creek carries a 30-inch minimum length and a 1-fish daily creel limit&mdash;the stricter 40-inch minimum applies only to Cave Run, Green River, Buckhorn, and Dewey lakes. Yet KDFWR hatchery records underscore how precious native stream fish are: Minor E. Clark Fish Hatchery stocked zero muskies into streams in 2024 and just 17 fingerlings into Kinniconick Creek in 2025. Practicing swift, in-water catch-and-release during sub-freezing weather protects both native Ohio-strain genetics and future spawning classes.</p>
+    </div>
+
+    <div class="p2-right">
+      <figure class="photo-card">
+        <div class="img-box underwater">
+          <img src="./assets/kinniconick-musky-underwater.jpg" alt="Underwater photograph of a muskellunge (Esox masquinongy)">
+        </div>
+        <figcaption class="caption">
+          <strong>Muskellunge (<em>Esox masquinongy</em>)</strong> hovering in clear water. In Kinniconick Creek, native Ohio-strain fish ambush forage from submerged wood and deep pool margins. <em>Photo: Eric Engbretson / USFWS (Public Domain).</em>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <div class="img-box specimen">
+          <img src="./assets/kinniconick-musky-specimen.jpg" alt="Lateral specimen profile of a muskellunge (Esox masquinongy)">
+        </div>
+        <figcaption class="caption">
+          <strong>Field ID:</strong> Elongated body, dark vertical barring over light flanks, and pointed caudal fin lobes distinguish <em>Esox masquinongy</em>. <em>Photo: Sam Stukel / USFWS (Public Domain).</em>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- VERIFIED STATISTICS TABLE -->
+  <div class="table-section">
+    <div class="table-header-bar">
+      <div class="table-title">Kinniconick Creek Winter Musky Statistics &amp; Reference Table</div>
+      <div class="table-subtitle">Verified Agency &amp; Climate Data</div>
+    </div>
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th>Category &amp; Metric</th>
+          <th>Verified Value / Range</th>
+          <th>Primary Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="metric">Stream Length &amp; Mouth</td>
+          <td class="val">51.1 miles (67-mi watershed); enters Ohio River at Garrison, KY (38.6165&deg; N, 83.1552&deg; W)</td>
+          <td class="src">USGS / GNIS 513155</td>
+        </tr>
+        <tr>
+          <td class="metric">Drainage Area &amp; Mean Flow</td>
+          <td class="val">201 sq. mi. at Tannery (10.2 mi above mouth); 294 cfs annual mean discharge (WY 1992&ndash;2000)</td>
+          <td class="src">USGS 03237250</td>
+        </tr>
+        <tr>
+          <td class="metric">Mapped Float Corridor</td>
+          <td class="val">31.5 river miles across 4 public accesses (Leatherwood Branch &rarr; Garrison Ramp; 1.6&ndash;14.1 mi legs)</td>
+          <td class="src">KDFWR</td>
+        </tr>
+        <tr>
+          <td class="metric">Target Flow (Proxy Gage)</td>
+          <td class="val">Good: 2.5&ndash;3.5 ft (50&ndash;130 cfs) on Tygarts Creek @ Greenup, KY &middot; Low &lt;2.5 ft &middot; High &gt;3.5 ft</td>
+          <td class="src">KDFWR / USGS</td>
+        </tr>
+        <tr>
+          <td class="metric">December Climate Normals</td>
+          <td class="val">Avg High 45.3&deg;F / Low 27.7&deg;F (Mean 36.5&deg;F) &middot; 4.10 in precip &middot; 22 freezing nights <em>(Warnock: 46.5&deg;/27.9&deg;F)</em></td>
+          <td class="src">NOAA 1991&ndash;2020 (Maysville)</td>
+        </tr>
+        <tr>
+          <td class="metric">January Climate Normals</td>
+          <td class="val">Avg High 41.2&deg;F / Low 22.8&deg;F (Mean 32.0&deg;F) &middot; 3.64 in precip &middot; 24 freezing nights <em>(Warnock: 42.4&deg;/23.5&deg;F)</em></td>
+          <td class="src">NOAA 1991&ndash;2020 (Maysville)</td>
+        </tr>
+        <tr>
+          <td class="metric">Winter Water Temperature</td>
+          <td class="val">Typically 38&deg;F&ndash;44&deg;F (high 30s to low 40s &deg;F), fluctuating with cold fronts and winter rain runoff</td>
+          <td class="src">KY Regional Stream Range</td>
+        </tr>
+        <tr>
+          <td class="metric">Musky Size &amp; Creel Limits</td>
+          <td class="val">30&Prime; min. total length &middot; 1/day creel &middot; 2 possession &middot; Year-round <em>(40&Prime; rule applies only to 4 lakes)</em></td>
+          <td class="src">KDFWR (301 KAR 1:201)</td>
+        </tr>
+        <tr>
+          <td class="metric">2026&ndash;27 Fishing License</td>
+          <td class="val">Resident annual $24.31 &middot; Nonresident annual $58.14 (valid Mar 1, 2026&ndash;Feb 28, 2027; ages 16+)</td>
+          <td class="src">KDFWR (2026&ndash;27 Guide)</td>
+        </tr>
+        <tr>
+          <td class="metric">Native Status &amp; Stocking</td>
+          <td class="val">Native Ohio-strain musky stream; Minor E. Clark Hatchery stocked 17 fish in 2025 (0 in 2024)</td>
+          <td class="src">KDFWR Hatchery Tables</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PRACTICAL WINTER CALLOUT STRIP -->
+  <div class="callout-strip">
+    <div class="callout-strip-title">Winter Creek Checklist: Tackle, Cold-Water Safety &amp; Fish Care</div>
+    <div class="strip-grid">
+      <div class="strip-col">
+        <strong>Tackle &amp; Rigging</strong>
+        7&rsquo;6&Prime;&ndash;8&rsquo; heavy baitcasting rod, 65&ndash;80 lb braided line, and 12&Prime;&ndash;18&Prime; 80&ndash;100 lb fluorocarbon leader for stealth in clear, low-angle winter light.
+      </div>
+      <div class="strip-col">
+        <strong>Cold-Water Safety</strong>
+        Wear a PFD at all times, pack a dry bag with spare wool/fleece layers, fish peak midday warmth (11 a.m.&ndash;4 p.m.), and verify Tygarts proxy levels pre-launch.
+      </div>
+      <div class="strip-col">
+        <strong>Sub-Freezing Release</strong>
+        Carry a large rubber-coated net, long-nose pliers, and hook cutters. Keep gills submerged during unhooking to prevent freeze damage to eyes and fins.
+      </div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <strong>Sources:</strong> Kentucky Dept. of Fish &amp; Wildlife Resources (<em>Kinniconick Creek Stream Profile</em>, fw.ky.gov; <em>2026&ndash;27 Kentucky Fishing &amp; Boating Guide</em>; 301 KAR 1:201; Minor E. Clark Fish Hatchery stocking records); U.S. Geological Survey (Site 03237250 <em>Kinniconick Creek near Tannery, KY</em>; GNIS Feature 513155); NOAA NCEI 1991&ndash;2020 Monthly Climate Normals (Maysville WWTP <code>USC00155243</code> &amp; Warnock 2, KY); U.S. Fish &amp; Wildlife Service Public Domain Media.
+  </div>
+
+  <div class="page-footer">
+    <span>Kinniconick Creek Winter Musky Guide &middot; Lewis County, Kentucky</span>
+    <span>Page 2 of 2</span>
+  </div>
+</div>
+  </div></article>
+  <div class="guide-end"><a class="btn btn-ghost" href="./index.html">← All Travel Guides</a><a class="btn btn-primary" href="./pdfs/kinniconick-creek-winter-musky-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download Printable PDF</a><a class="btn btn-ghost" href="./leesville-lake.html">Leesville Lake · Ohio →</a></div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Travel Guides · Musky fishing trips &amp; weekend getaways</span><span>Every guide includes a printable PDF · <a href="./index.html">All guides</a></span></div></footer>
+<script>
+(function(){
+  var b=document.getElementById('themeToggle');
+  if(b){b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{localStorage.setItem('tg-theme',d);}catch(e){}});
+  b.setAttribute('aria-label','Toggle light or dark theme');}
+  var pills=document.querySelectorAll('.pill[data-filter]');
+  pills.forEach(function(p){p.addEventListener('click',function(){
+    var f=p.getAttribute('data-filter');
+    pills.forEach(function(q){q.setAttribute('aria-pressed', q===p?'true':'false');});
+    document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden = !(f==='all'||c.getAttribute('data-cat')===f);});
+  });});
+  // wrap wide tables so they scroll horizontally on small screens
+  var scrollers=[];
+  document.querySelectorAll('.guide-doc table').forEach(function(t){var w=document.createElement('div');w.className='table-scroll';t.parentNode.insertBefore(w,t);w.appendChild(t);scrollers.push(w);});
+  document.querySelectorAll('.guide-doc .map-container').forEach(function(m){scrollers.push(m);});
+  function hints(){scrollers.forEach(function(w){
+    var over=w.scrollWidth>w.clientWidth+2;
+    var h=w.previousElementSibling&&w.previousElementSibling.classList.contains('swipe-hint')?w.previousElementSibling:null;
+    if(over&&!h){h=document.createElement('div');h.className='swipe-hint';h.textContent='Swipe sideways to see the full '+(w.classList.contains('map-container')?'map':'table')+' →';w.parentNode.insertBefore(h,w);}
+    if(!over&&h){h.remove();}
+  });}
+  hints(); window.addEventListener('resize',hints);
+})();
+</script>
+</body>
+</html>

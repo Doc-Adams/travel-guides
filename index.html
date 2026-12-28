@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Travel Guides · Musky Fishing Trips in Ohio, Kentucky &amp; Pennsylvania</title>
-<meta name="description" content="Eight musky fishing travel guides for Ohio, Kentucky and Pennsylvania, readable online or as printable PDFs.">
+<title>Travel Guides · Musky Fishing Trips by State</title>
+<meta name="description" content="Fourteen musky fishing travel guides for Kentucky, Ohio, Pennsylvania and West Virginia, organized by state with an interactive map.">
 <meta name="theme-color" content="#14302A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2314302A'/%3E%3Cpath d='M16 4.5 19.2 16 16 27.5 12.8 16Z' fill='%23E2A86B'/%3E%3Cpath d='M4.5 16 16 12.8 27.5 16 16 19.2Z' fill='%23F6F2EA'/%3E%3C/svg%3E">
 <script>
@@ -137,6 +137,57 @@ a { color:inherit; }
   .nav-label-long { display:none; }
 }
 @media print { .topbar, .guide-head, .guide-end, .site-foot { display:none !important; } .guide-shell { padding:0; } .guide-frame { box-shadow:none; border:0; width:100%; } }
+
+.map-band { padding: 36px 0 10px; }
+.map-intro { display:flex; justify-content:space-between; gap:18px; align-items:flex-end; flex-wrap:wrap; margin-bottom:16px; }
+.map-intro h2 { font-family:var(--serif); font-size:clamp(1.7rem, 3vw, 2.3rem); margin:0; letter-spacing:-.015em; }
+.map-intro p { margin:6px 0 0; color:var(--muted); max-width:62ch; }
+.state-jumps { display:flex; flex-wrap:wrap; gap:8px; }
+.state-jumps .pill, .zoom-state { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:9px 14px; font:600 .86rem/1 var(--sans); cursor:pointer; }
+.state-jumps .pill[aria-pressed="true"] { background:var(--forest); border-color:var(--forest); color:#F8F4EC; }
+[data-theme="dark"] .state-jumps .pill[aria-pressed="true"] { background:var(--amber); border-color:var(--amber); color:#14201C; }
+.map-shell { position:relative; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#d9e4df; box-shadow:var(--shadow); }
+#guide-map { height:560px; width:100%; }
+.map-legend { display:flex; flex-wrap:wrap; gap:10px 16px; padding:12px 16px; background:var(--card); border-top:1px solid var(--line); font-size:.84rem; color:var(--muted); }
+.map-legend span { display:inline-flex; align-items:center; gap:7px; }
+.legend-dot { width:12px; height:12px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.15); display:inline-block; }
+.legend-dot.ky { background:#1F7A4D; }
+.legend-dot.oh { background:#C45C26; }
+.legend-dot.pa { background:#1D5F8A; }
+.legend-dot.wv { background:#6B4C9A; }
+.legend-dot.border { background:linear-gradient(135deg, #C45C26 50%, #1D5F8A 50%); }
+.map-fallback { display:none; padding:18px; }
+.pin-wrap { background:transparent; border:0; }
+.pin { width:18px; height:18px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+.pin.ky { background:#1F7A4D; }
+.pin.oh { background:#C45C26; }
+.pin.pa { background:#1D5F8A; }
+.pin.wv { background:#6B4C9A; }
+.pin.border { background:linear-gradient(135deg, #C45C26 50%, #1D5F8A 50%); }
+.leaflet-popup-content { margin:12px 14px; min-width:168px; max-width:210px; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background:#fff !important; opacity:1 !important; }
+.leaflet-popup { opacity:1 !important; }
+.map-pop .pop-state { font:700 .68rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#8C4D16; margin-bottom:4px; }
+.map-pop h3 { font-family:var(--serif); font-size:1.15rem; margin:0 0 6px; color:#1B2420; }
+.map-pop p { margin:0 0 10px; color:#3d4742; font-size:.88rem; }
+.map-pop .pop-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.map-pop a.pop-guide { background:#14302A; color:#F8F4EC !important; text-decoration:none; border-radius:999px; padding:7px 11px; font:700 .8rem/1 var(--sans); }
+.map-pop a.pop-pdf { border:1px solid #d9d0c2; color:#1B2420 !important; text-decoration:none; border-radius:999px; padding:7px 11px; font:700 .8rem/1 var(--sans); }
+.state-section { padding-top:28px; scroll-margin-top:78px; }
+.state-section + .state-section { border-top:1px solid var(--line); margin-top:8px; }
+.state-head { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin:8px 0 18px; }
+.state-kicker { margin:0 0 4px; font:700 .72rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--amber-ink); }
+.state-head h2 { font-family:var(--serif); font-size:clamp(1.8rem, 3vw, 2.4rem); margin:0; letter-spacing:-.02em; }
+.state-head h2 span { color:var(--muted); font-weight:500; }
+.state-note { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+.state-section .grid { padding-bottom:36px; }
+.zoom-state:hover, .state-jumps .pill:hover { border-color:var(--amber); }
+#map { scroll-margin-top:72px; }
+@media (max-width: 660px) {
+  #guide-map { height:420px; }
+  .map-band { padding-top:24px; }
+  .state-head { align-items:flex-start; }
+}
 </style>
 </head>
 <body>
@@ -149,257 +200,50 @@ a { color:inherit; }
   <div class="wrap">
     <div class="kicker">Field Notes &amp; Trip Plans</div>
     <h1>Travel <em>Guides</em></h1>
-    <p class="lead">Fourteen hand-built musky fishing travel guides for Ohio, Kentucky, Pennsylvania and West Virginia, with verified addresses, boat ramps, truck-and-boat-friendly lodging, walkable beer and dining, and on-the-water strategy.</p>
-    <div class="hero-meta"><span><b>14</b> guides</span><span><b>7</b> Ohio musky waters</span><span><b>3</b> Kentucky waters</span><span><b>2</b> Pennsylvania waters</span><span><b>3</b> West Virginia lakes</span><span>Printable PDFs included</span></div>
+    <p class="lead">Musky fishing travel guides organized by state, with an interactive map of every lake and creek. Click a pin to open the guide, or jump to a state section below.</p>
+    <div class="hero-meta"><span><b>14 Musky Travel Guides</b></span><span><b>4 States</b></span><span><b>3</b> Kentucky</span><span><b>7</b> Ohio</span><span><b>2</b> Pennsylvania</span><span><b>3</b> West Virginia</span><span>Pymatuning is listed under both Ohio and Pennsylvania</span></div>
   </div>
 </section>
-<div class="wrap">
-  <div class="toolbar">
-    <div><h2>All Guides</h2><p class="sub">Pick a destination to read online or download the printable PDF.</p></div>
-    <div class="pills" role="group" aria-label="Filter guides by category">
-      <button class="pill" type="button" data-filter="all" aria-pressed="true">All Guides (14)</button>
-      <button class="pill" type="button" data-filter="ohio" aria-pressed="false">Ohio (7)</button>
-      <button class="pill" type="button" data-filter="kentucky" aria-pressed="false">Kentucky (3)</button>
-      <button class="pill" type="button" data-filter="pennsylvania" aria-pressed="false">Pennsylvania (2)</button>
-      <button class="pill" type="button" data-filter="west-virginia" aria-pressed="false">West Virginia (3)</button>
+<section class="map-band" id="map" aria-labelledby="map-heading">
+  <div class="wrap">
+    <div class="map-intro">
+      <div>
+        <h2 id="map-heading">Map of the musky waters</h2>
+        <p>Fourteen destinations across Kentucky, Ohio, Pennsylvania and West Virginia. Select a state to zoom the map and jump to that state’s guides.</p>
+      </div>
+      <div class="state-jumps" role="group" aria-label="Jump to a state">
+        <button class="pill" type="button" data-state-jump="all" aria-pressed="true">All 14 Guides</button>
+        <button class="pill" type="button" data-state-jump="kentucky" aria-pressed="false">Kentucky (3)</button>
+        <button class="pill" type="button" data-state-jump="ohio" aria-pressed="false">Ohio (7)</button>
+        <button class="pill" type="button" data-state-jump="pennsylvania" aria-pressed="false">Pennsylvania (2)</button>
+        <button class="pill" type="button" data-state-jump="west-virginia" aria-pressed="false">West Virginia (3)</button>
+      </div>
+    </div>
+    <div class="map-shell">
+      <div id="guide-map" role="application" aria-label="Interactive map of musky travel guide destinations"></div>
+      <div class="map-fallback" id="map-fallback">The interactive map could not load. Use the state sections below to open each guide.</div>
+      <div class="map-legend" aria-label="Map legend">
+        <span><i class="legend-dot ky"></i>Kentucky</span>
+        <span><i class="legend-dot oh"></i>Ohio</span>
+        <span><i class="legend-dot pa"></i>Pennsylvania</span>
+        <span><i class="legend-dot wv"></i>West Virginia</span>
+        <span><i class="legend-dot border"></i>Pymatuning · Ohio / Pennsylvania</span>
+      </div>
     </div>
   </div>
+</section>
+<div class="wrap" id="states">
+<section class="state-section" id="kentucky" aria-labelledby="kentucky-heading">
+  <div class="state-head">
+    <div>
+      <p class="state-kicker">State guides</p>
+      <h2 id="kentucky-heading">Kentucky <span>(3)</span></h2>
+      
+    </div>
+    <button class="zoom-state" type="button" data-zoom-state="kentucky">Zoom map to Kentucky</button>
+  </div>
   <div class="grid">
-  <article class="card" data-cat="kentucky">
-    <a class="art photo" href="./kinniconick-creek.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-kinniconick-creek.jpg" alt="Editorial illustration of a winter musky angler on a misty, wooded Kentucky creek" width="1100" height="300"><span class="chip">Musky Fishing · Kentucky</span></a>
-    <div class="body">
-      <div class="place">Kinniconick Creek, Lewis County</div>
-      <h3><a href="./kinniconick-creek.html">Solstice Ghosts of the Kinney</a></h3>
-      <p class="hook">Targeting native Ohio muskellunge in the cold, timber-choked pools of Lewis County’s Kinniconick Creek during late December and early January.</p>
-      <ul class="facts">
-      <li><div><b>51.1 mi</b><span>Stream length · enters the Ohio River at Garrison</span></div></li>
-      <li><div><b>31.5 river mi</b><span>Mapped public float water · 4 access sites</span></div></li>
-      <li><div><b>38–44°F</b><span>Typical winter water temperature</span></div></li>
-      <li><div><b>30″ min · 1/day</b><span>Kentucky statewide stream rule</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./kinniconick-creek.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/kinniconick-creek-winter-musky-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="ohio">
-    <a class="art" href="./leesville-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-leesville-lake.svg" alt="Header of the Leesville Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
-    <div class="body">
-      <div class="place">Carroll & Tuscarawas Counties</div>
-      <h3><a href="./leesville-lake.html">Leesville Lake Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP boat field guide from basecamp in New Philadelphia, with verified ramps, MWCD &amp; ODNR rules, on-the-water strategy and steakhouse dining.</p>
-      <ul class="facts">
-      <li><div><b>Best Western</b><span>Dutch Valley Inn · oversized truck/RV lot for trailers</span></div></li>
-      <li><div><b>18 mi · ~32 min</b><span>Hotel → South Fork Marina &amp; Ramp</span></div></li>
-      <li><div><b>10 HP limit</b><span>MWCD maximum · 9.9 HP ideal</span></div></li>
-      <li><div><b>4–5 min walk</b><span>Texas Roadhouse, across Bluebell Dr</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./leesville-lake.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/leesville-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="ohio">
-    <a class="art" href="./alum-creek-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-alum-creek-lake.svg" alt="Header of the Alum Creek Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
-    <div class="body">
-      <div class="place">Delaware County</div>
-      <h3><a href="./alum-creek-lake.html">Alum Creek Lake Musky Weekend</a></h3>
-      <p class="hook">A trophy reservoir field guide from basecamp in Polaris, with boat-trailer parking, walkable craft beer and dining, verified ODNR ramps and shad-pattern tactics.</p>
-      <ul class="facts">
-      <li><div><b>Drury Inn &amp; Suites</b><span>Polaris · free outdoor RV/truck parking fits trailers</span></div></li>
-      <li><div><b>6–13.5 mi · 11–20 min</b><span>Hotel → all 4 ODNR ramps</span></div></li>
-      <li><div><b>Unlimited HP</b><span>No-wake zone north of US-36</span></div></li>
-      <li><div><b>7–8 min walk</b><span>Polaris Grill · 12 craft beers on tap</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./alum-creek-lake.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/alum-creek-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="ohio">
-    <a class="art" href="./piedmont-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-piedmont-lake.svg" alt="Header of the Piedmont Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
-    <div class="body">
-      <div class="place">Belmont, Guernsey & Harrison Counties</div>
-      <h3><a href="./piedmont-lake.html">Piedmont Lake Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide from basecamp in St. Clairsville, with outdoor boat-trailer parking, two walkable beer bars, verified MWCD ramps and state-record tactics.</p>
-      <ul class="facts">
-      <li><div><b>Wingate by Wyndham</b><span>St. Clairsville · outdoor bus/truck/RV lot for trailers</span></div></li>
-      <li><div><b>26–28.7 mi · 28–34 min</b><span>Hotel → both MWCD ramps</span></div></li>
-      <li><div><b>10 HP limit</b><span>MWCD rule · 9.9 HP gold standard</span></div></li>
-      <li><div><b>1–3 min walk</b><span>Undo’s Sports Bar &amp; West Texas Roadhouse</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./piedmont-lake.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/piedmont-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="pennsylvania">
-    <a class="art" href="./buffalo-creek.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-buffalo-creek.svg" alt="Header of the Buffalo Creek and Freeport musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Pennsylvania</span></a>
-    <div class="body">
-      <div class="place">Armstrong & Allegheny Counties</div>
-      <h3><a href="./buffalo-creek.html">Buffalo Creek &amp; Freeport Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP river guide to the Buffalo Creek mouth and Allegheny River Pool 4, with a trailer-friendly basecamp at Pittsburgh Mills, walkable beer bars and a no-lock Pool 4 launch.</p>
-      <ul class="facts">
-      <li><div><b>SpringHill Suites</b><span>Pittsburgh Mills · free outdoor lot for truck + trailer</span></div></li>
-      <li><div><b>12.5 mi · 16–18 min</b><span>Hotel → Freeport Public Boat Ramp</span></div></li>
-      <li><div><b>No HP limit</b><span>9.9 HP ideal via Freeport Ramp · no lockage</span></div></li>
-      <li><div><b>4–8 min walk</b><span>Chili’s &amp; LongHorn Steakhouse</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./buffalo-creek.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/buffalo-creek-freeport-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="ohio">
-    <a class="art" href="./cj-brown-reservoir.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-cj-brown-reservoir.svg" alt="Illustrated banner for the C.J. Brown Reservoir musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
-    <div class="body">
-      <div class="place">Buck Creek State Park · Clark County</div>
-      <h3><a href="./cj-brown-reservoir.html">C.J. Brown Reservoir Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide to Springfield’s open-water muskie reservoir, from a trailer-friendly basecamp at I-70 Exit 54, with two walkable beer spots, verified Buck Creek State Park ramps and shad-pattern tactics.</p>
-      <ul class="facts">
-      <li><div><b>Holiday Inn Express</b><span>Springfield Exit 54 · free outdoor lot allows trailers &amp; trucks</span></div></li>
-      <li><div><b>8.3–9.5 mi · 19–23 min</b><span>Hotel → Main &amp; Marina ramps</span></div></li>
-      <li><div><b>Unlimited HP</b><span>ODNR: no horsepower restrictions</span></div></li>
-      <li><div><b>~9–11 min walk</b><span>Rudy’s Smokehouse &amp; El Toro · beer</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./cj-brown-reservoir.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/cj-brown-reservoir-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="ohio">
-    <a class="art" href="./west-branch-reservoir.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-west-branch-reservoir.svg" alt="Illustrated banner for the West Branch Reservoir musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
-    <div class="body">
-      <div class="place">West Branch State Park · Portage County</div>
-      <h3><a href="./west-branch-reservoir.html">West Branch Reservoir Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide to Ravenna’s stump-and-weed muskie reservoir, from a trailer-friendly basecamp on SR 14 in Streetsboro, with two walkable beer spots, the West Branch West Boat Ramp and no-wake causeway tactics.</p>
-      <ul class="facts">
-      <li><div><b>Holiday Inn Express</b><span>Streetsboro · IHG allows trailers, trucks &amp; RVs</span></div></li>
-      <li><div><b>15.9 mi · ~28 min</b><span>Hotel → West Boat Ramp</span></div></li>
-      <li><div><b>Unlimited HP</b><span>No-wake west of Rock Spring Rd causeway</span></div></li>
-      <li><div><b>~4–6 min walk</b><span>Wild Eagle &amp; Rockne’s · beer</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./west-branch-reservoir.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/west-branch-reservoir-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="ohio">
-    <a class="art" href="./salt-fork-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-salt-fork-lake.svg" alt="Illustrated banner for the Salt Fork Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
-    <div class="body">
-      <div class="place">Salt Fork State Park · Guernsey County</div>
-      <h3><a href="./salt-fork-lake.html">Salt Fork Lake Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide to Cambridge’s timbered muskie lake, from a trailer-friendly basecamp at I-70 Exit 178, with walkable beer at Ruby Tuesday, the Morning Glory Launch and shoreline no-wake tactics.</p>
-      <ul class="facts">
-      <li><div><b>Holiday Inn Express</b><span>Cambridge Exit 178 · outdoor lot allows trailers &amp; trucks</span></div></li>
-      <li><div><b>9.0 mi · ~23 min</b><span>Hotel → Morning Glory Launch</span></div></li>
-      <li><div><b>Unlimited HP</b><span>No-wake zones within 50 yd of shore</span></div></li>
-      <li><div><b>~6–7 min walk</b><span>Ruby Tuesday · bar &amp; beer</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./salt-fork-lake.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/salt-fork-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="west-virginia">
-    <a class="art" href="./stonewall-jackson-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-stonewall-jackson-lake.svg" alt="Illustrated banner for the Stonewall Jackson Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · West Virginia</span></a>
-    <div class="body">
-      <div class="place">Lewis County</div>
-      <h3><a href="./stonewall-jackson-lake.html">Stonewall Jackson Lake Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide to West Virginia’s 2,650-acre trophy musky lake, from a trailer-friendly Weston basecamp with on-site beer, Vandalia Bay and resort marina launches, and the 52-inch minimum.</p>
-      <ul class="facts">
-      <li><div><b>Quality Inn Weston</b><span>Exit 99 · RV, bus &amp; truck parking for trailers</span></div></li>
-      <li><div><b>6.5–12.7 mi · 20–21 min</b><span>Hotel → Vandalia Bay &amp; Resort Marina</span></div></li>
-      <li><div><b>Unlimited HP</b><span>WVDNR U* · marked no-wake and speed zones</span></div></li>
-      <li><div><b>On-site</b><span>Weston Lounge &amp; Grill · beer, open daily</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./stonewall-jackson-lake.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/stonewall-jackson-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="west-virginia">
-    <a class="art" href="./stonecoal-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-stonecoal-lake.svg" alt="Illustrated banner for the Stonecoal Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · West Virginia</span></a>
-    <div class="body">
-      <div class="place">Lewis &amp; Upshur Counties</div>
-      <h3><a href="./stonecoal-lake.html">Stonecoal Lake Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide to Stonecoal Lake’s clear, deep trophy water, from a trailer-friendly Weston basecamp with on-site beer, the West End and Brushy Fork ramps, and the 10 HP limit.</p>
-      <ul class="facts">
-      <li><div><b>Quality Inn Weston</b><span>Exit 99 · RV, bus &amp; truck parking for trailers</span></div></li>
-      <li><div><b>5.4–10.4 mi · 11–27 min</b><span>Hotel → West End &amp; Brushy Fork ramps</span></div></li>
-      <li><div><b>10 HP limit</b><span>WVDNR maximum · 9.9 HP legal to run</span></div></li>
-      <li><div><b>On-site</b><span>Weston Lounge &amp; Grill · beer, open daily</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./stonecoal-lake.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/stonecoal-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="west-virginia">
-    <a class="art" href="./burnsville-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-burnsville-lake.svg" alt="Illustrated banner for the Burnsville Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · West Virginia</span></a>
-    <div class="body">
-      <div class="place">Braxton County</div>
-      <h3><a href="./burnsville-lake.html">Burnsville Lake Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide to Burnsville Lake’s 968-acre musky water, from a trailer-friendly Weston basecamp with on-site beer and the year-round Riffle Run launch.</p>
-      <ul class="facts">
-      <li><div><b>Quality Inn Weston</b><span>Exit 99 · RV, bus &amp; truck parking for trailers</span></div></li>
-      <li><div><b>~24.0 mi · ~33 min</b><span>Hotel → Riffle Run Day Use launch</span></div></li>
-      <li><div><b>Unlimited HP</b><span>WVDNR U* · marked no-wake and speed zones</span></div></li>
-      <li><div><b>On-site</b><span>Weston Lounge &amp; Grill · beer, open daily</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./burnsville-lake.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/burnsville-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="ohio pennsylvania">
-    <a class="art" href="./pymatuning-reservoir.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-pymatuning-reservoir.svg" alt="Illustrated banner for the Pymatuning Reservoir musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio / Pennsylvania</span></a>
-    <div class="body">
-      <div class="place">Crawford County, PA &amp; Ashtabula County, OH</div>
-      <h3><a href="./pymatuning-reservoir.html">Pymatuning Reservoir Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide to the 17,088-acre Ohio–Pennsylvania border reservoir, from a trailer-friendly Meadville basecamp with walkable beer, Espyville and Linesville launches, and the 20 HP limit.</p>
-      <ul class="facts">
-      <li><div><b>Holiday Inn Express</b><span>Meadville Exit 147A · outdoor lot allows trailers &amp; trucks</span></div></li>
-      <li><div><b>~17.7 mi · ~30 min</b><span>Hotel → Espyville Launch</span></div></li>
-      <li><div><b>20 HP limit</b><span>PA DCNR &amp; ODNR · 9.9 HP legal</span></div></li>
-      <li><div><b>~0.3 mi walk</b><span>Applebee’s Grill + Bar · beer, open daily</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./pymatuning-reservoir.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/pymatuning-reservoir-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="kentucky">
-    <a class="art" href="./green-river-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-green-river-lake.svg" alt="Illustrated banner for the Green River Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Kentucky</span></a>
-    <div class="body">
-      <div class="place">Taylor &amp; Adair Counties</div>
-      <h3><a href="./green-river-lake.html">Green River Lake Musky Weekend</a></h3>
-      <p class="hook">A 9.9 HP field guide to the 8,181-acre Green River Lake, from a boat-friendly Campbellsville basecamp with walkable beer, Smith Ridge and marina launches, and the 40-inch musky rule.</p>
-      <ul class="facts">
-      <li><div><b>Holiday Inn Express</b><span>Campbellsville · boat plugs in the back lot</span></div></li>
-      <li><div><b>~7.0 mi · ~15 min</b><span>Hotel → Smith Ridge Ramp</span></div></li>
-      <li><div><b>40 inch min · 1/day</b><span>KDFWR Green River Lake musky rule</span></div></li>
-      <li><div><b>~0.3 mi walk</b><span>Wings and Rings · beer, open daily</span></div></li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="./green-river-lake.html">Read Guide</a>
-        <a class="btn btn-ghost" href="./pdfs/green-river-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-cat="kentucky">
+  <article class="card" data-cat="kentucky" data-state="kentucky">
     <a class="art" href="./cave-run-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-cave-run-lake.svg" alt="Illustrated banner for the Cave Run Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Kentucky</span></a>
     <div class="body">
       <div class="place">Rowan County</div>
@@ -417,10 +261,385 @@ a { color:inherit; }
       </div>
     </div>
   </article>
+  <article class="card" data-cat="kentucky" data-state="kentucky">
+    <a class="art" href="./green-river-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-green-river-lake.svg" alt="Illustrated banner for the Green River Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Kentucky</span></a>
+    <div class="body">
+      <div class="place">Taylor &amp; Adair Counties</div>
+      <h3><a href="./green-river-lake.html">Green River Lake Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to the 8,181-acre Green River Lake, from a boat-friendly Campbellsville basecamp with walkable beer, Smith Ridge and marina launches, and the 40-inch musky rule.</p>
+      <ul class="facts">
+      <li><div><b>Holiday Inn Express</b><span>Campbellsville · boat plugs in the back lot</span></div></li>
+      <li><div><b>~7.0 mi · ~15 min</b><span>Hotel → Smith Ridge Ramp</span></div></li>
+      <li><div><b>40 inch min · 1/day</b><span>KDFWR Green River Lake musky rule</span></div></li>
+      <li><div><b>~0.3 mi walk</b><span>Wings and Rings · beer, open daily</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./green-river-lake.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/green-river-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="kentucky" data-state="kentucky">
+    <a class="art photo" href="./kinniconick-creek.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-kinniconick-creek.jpg" alt="Editorial illustration of a winter musky angler on a misty, wooded Kentucky creek" width="1100" height="300"><span class="chip">Musky Fishing · Kentucky</span></a>
+    <div class="body">
+      <div class="place">Kinniconick Creek, Lewis County</div>
+      <h3><a href="./kinniconick-creek.html">Solstice Ghosts of the Kinney</a></h3>
+      <p class="hook">Targeting native Ohio muskellunge in the cold, timber-choked pools of Lewis County’s Kinniconick Creek during late December and early January.</p>
+      <ul class="facts">
+      <li><div><b>51.1 mi</b><span>Stream length · enters the Ohio River at Garrison</span></div></li>
+      <li><div><b>31.5 river mi</b><span>Mapped public float water · 4 access sites</span></div></li>
+      <li><div><b>38–44°F</b><span>Typical winter water temperature</span></div></li>
+      <li><div><b>30″ min · 1/day</b><span>Kentucky statewide stream rule</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./kinniconick-creek.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/kinniconick-creek-winter-musky-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
   </div>
+</section>
+<section class="state-section" id="ohio" aria-labelledby="ohio-heading">
+  <div class="state-head">
+    <div>
+      <p class="state-kicker">State guides</p>
+      <h2 id="ohio-heading">Ohio <span>(7)</span></h2>
+      <p class="state-note">Pymatuning Reservoir straddles the Ohio–Pennsylvania border, so its guide is listed under both states.</p>
+    </div>
+    <button class="zoom-state" type="button" data-zoom-state="ohio">Zoom map to Ohio</button>
+  </div>
+  <div class="grid">
+  <article class="card" data-cat="ohio" data-state="ohio">
+    <a class="art" href="./alum-creek-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-alum-creek-lake.svg" alt="Header of the Alum Creek Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
+    <div class="body">
+      <div class="place">Delaware County</div>
+      <h3><a href="./alum-creek-lake.html">Alum Creek Lake Musky Weekend</a></h3>
+      <p class="hook">A trophy reservoir field guide from basecamp in Polaris, with boat-trailer parking, walkable craft beer and dining, verified ODNR ramps and shad-pattern tactics.</p>
+      <ul class="facts">
+      <li><div><b>Drury Inn &amp; Suites</b><span>Polaris · free outdoor RV/truck parking fits trailers</span></div></li>
+      <li><div><b>6–13.5 mi · 11–20 min</b><span>Hotel → all 4 ODNR ramps</span></div></li>
+      <li><div><b>Unlimited HP</b><span>No-wake zone north of US-36</span></div></li>
+      <li><div><b>7–8 min walk</b><span>Polaris Grill · 12 craft beers on tap</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./alum-creek-lake.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/alum-creek-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="ohio" data-state="ohio">
+    <a class="art" href="./cj-brown-reservoir.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-cj-brown-reservoir.svg" alt="Illustrated banner for the C.J. Brown Reservoir musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
+    <div class="body">
+      <div class="place">Buck Creek State Park · Clark County</div>
+      <h3><a href="./cj-brown-reservoir.html">C.J. Brown Reservoir Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to Springfield’s open-water muskie reservoir, from a trailer-friendly basecamp at I-70 Exit 54, with two walkable beer spots, verified Buck Creek State Park ramps and shad-pattern tactics.</p>
+      <ul class="facts">
+      <li><div><b>Holiday Inn Express</b><span>Springfield Exit 54 · free outdoor lot allows trailers &amp; trucks</span></div></li>
+      <li><div><b>8.3–9.5 mi · 19–23 min</b><span>Hotel → Main &amp; Marina ramps</span></div></li>
+      <li><div><b>Unlimited HP</b><span>ODNR: no horsepower restrictions</span></div></li>
+      <li><div><b>~9–11 min walk</b><span>Rudy’s Smokehouse &amp; El Toro · beer</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./cj-brown-reservoir.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/cj-brown-reservoir-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="ohio" data-state="ohio">
+    <a class="art" href="./leesville-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-leesville-lake.svg" alt="Header of the Leesville Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
+    <div class="body">
+      <div class="place">Carroll & Tuscarawas Counties</div>
+      <h3><a href="./leesville-lake.html">Leesville Lake Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP boat field guide from basecamp in New Philadelphia, with verified ramps, MWCD &amp; ODNR rules, on-the-water strategy and steakhouse dining.</p>
+      <ul class="facts">
+      <li><div><b>Best Western</b><span>Dutch Valley Inn · oversized truck/RV lot for trailers</span></div></li>
+      <li><div><b>18 mi · ~32 min</b><span>Hotel → South Fork Marina &amp; Ramp</span></div></li>
+      <li><div><b>10 HP limit</b><span>MWCD maximum · 9.9 HP ideal</span></div></li>
+      <li><div><b>4–5 min walk</b><span>Texas Roadhouse, across Bluebell Dr</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./leesville-lake.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/leesville-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="ohio" data-state="ohio">
+    <a class="art" href="./piedmont-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-piedmont-lake.svg" alt="Header of the Piedmont Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
+    <div class="body">
+      <div class="place">Belmont, Guernsey & Harrison Counties</div>
+      <h3><a href="./piedmont-lake.html">Piedmont Lake Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide from basecamp in St. Clairsville, with outdoor boat-trailer parking, two walkable beer bars, verified MWCD ramps and state-record tactics.</p>
+      <ul class="facts">
+      <li><div><b>Wingate by Wyndham</b><span>St. Clairsville · outdoor bus/truck/RV lot for trailers</span></div></li>
+      <li><div><b>26–28.7 mi · 28–34 min</b><span>Hotel → both MWCD ramps</span></div></li>
+      <li><div><b>10 HP limit</b><span>MWCD rule · 9.9 HP gold standard</span></div></li>
+      <li><div><b>1–3 min walk</b><span>Undo’s Sports Bar &amp; West Texas Roadhouse</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./piedmont-lake.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/piedmont-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="ohio pennsylvania" data-state="ohio">
+    <a class="art" href="./pymatuning-reservoir.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-pymatuning-reservoir.svg" alt="Illustrated banner for the Pymatuning Reservoir musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio / Pennsylvania</span></a>
+    <div class="body">
+      <div class="place">Crawford County, PA &amp; Ashtabula County, OH</div>
+      <h3><a href="./pymatuning-reservoir.html">Pymatuning Reservoir Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to the 17,088-acre Ohio–Pennsylvania border reservoir, from a trailer-friendly Meadville basecamp with walkable beer, Espyville and Linesville launches, and the 20 HP limit.</p>
+      <ul class="facts">
+      <li><div><b>Holiday Inn Express</b><span>Meadville Exit 147A · outdoor lot allows trailers &amp; trucks</span></div></li>
+      <li><div><b>~17.7 mi · ~30 min</b><span>Hotel → Espyville Launch</span></div></li>
+      <li><div><b>20 HP limit</b><span>PA DCNR &amp; ODNR · 9.9 HP legal</span></div></li>
+      <li><div><b>~0.3 mi walk</b><span>Applebee’s Grill + Bar · beer, open daily</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./pymatuning-reservoir.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/pymatuning-reservoir-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="ohio" data-state="ohio">
+    <a class="art" href="./salt-fork-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-salt-fork-lake.svg" alt="Illustrated banner for the Salt Fork Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
+    <div class="body">
+      <div class="place">Salt Fork State Park · Guernsey County</div>
+      <h3><a href="./salt-fork-lake.html">Salt Fork Lake Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to Cambridge’s timbered muskie lake, from a trailer-friendly basecamp at I-70 Exit 178, with walkable beer at Ruby Tuesday, the Morning Glory Launch and shoreline no-wake tactics.</p>
+      <ul class="facts">
+      <li><div><b>Holiday Inn Express</b><span>Cambridge Exit 178 · outdoor lot allows trailers &amp; trucks</span></div></li>
+      <li><div><b>9.0 mi · ~23 min</b><span>Hotel → Morning Glory Launch</span></div></li>
+      <li><div><b>Unlimited HP</b><span>No-wake zones within 50 yd of shore</span></div></li>
+      <li><div><b>~6–7 min walk</b><span>Ruby Tuesday · bar &amp; beer</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./salt-fork-lake.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/salt-fork-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="ohio" data-state="ohio">
+    <a class="art" href="./west-branch-reservoir.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-west-branch-reservoir.svg" alt="Illustrated banner for the West Branch Reservoir musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
+    <div class="body">
+      <div class="place">West Branch State Park · Portage County</div>
+      <h3><a href="./west-branch-reservoir.html">West Branch Reservoir Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to Ravenna’s stump-and-weed muskie reservoir, from a trailer-friendly basecamp on SR 14 in Streetsboro, with two walkable beer spots, the West Branch West Boat Ramp and no-wake causeway tactics.</p>
+      <ul class="facts">
+      <li><div><b>Holiday Inn Express</b><span>Streetsboro · IHG allows trailers, trucks &amp; RVs</span></div></li>
+      <li><div><b>15.9 mi · ~28 min</b><span>Hotel → West Boat Ramp</span></div></li>
+      <li><div><b>Unlimited HP</b><span>No-wake west of Rock Spring Rd causeway</span></div></li>
+      <li><div><b>~4–6 min walk</b><span>Wild Eagle &amp; Rockne’s · beer</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./west-branch-reservoir.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/west-branch-reservoir-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  </div>
+</section>
+<section class="state-section" id="pennsylvania" aria-labelledby="pennsylvania-heading">
+  <div class="state-head">
+    <div>
+      <p class="state-kicker">State guides</p>
+      <h2 id="pennsylvania-heading">Pennsylvania <span>(2)</span></h2>
+      <p class="state-note">Pymatuning Reservoir straddles the Ohio–Pennsylvania border, so its guide is listed under both states.</p>
+    </div>
+    <button class="zoom-state" type="button" data-zoom-state="pennsylvania">Zoom map to Pennsylvania</button>
+  </div>
+  <div class="grid">
+  <article class="card" data-cat="pennsylvania" data-state="pennsylvania">
+    <a class="art" href="./buffalo-creek.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-buffalo-creek.svg" alt="Header of the Buffalo Creek and Freeport musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Pennsylvania</span></a>
+    <div class="body">
+      <div class="place">Armstrong & Allegheny Counties</div>
+      <h3><a href="./buffalo-creek.html">Buffalo Creek &amp; Freeport Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP river guide to the Buffalo Creek mouth and Allegheny River Pool 4, with a trailer-friendly basecamp at Pittsburgh Mills, walkable beer bars and a no-lock Pool 4 launch.</p>
+      <ul class="facts">
+      <li><div><b>SpringHill Suites</b><span>Pittsburgh Mills · free outdoor lot for truck + trailer</span></div></li>
+      <li><div><b>12.5 mi · 16–18 min</b><span>Hotel → Freeport Public Boat Ramp</span></div></li>
+      <li><div><b>No HP limit</b><span>9.9 HP ideal via Freeport Ramp · no lockage</span></div></li>
+      <li><div><b>4–8 min walk</b><span>Chili’s &amp; LongHorn Steakhouse</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./buffalo-creek.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/buffalo-creek-freeport-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="ohio pennsylvania" data-state="pennsylvania">
+    <a class="art" href="./pymatuning-reservoir.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-pymatuning-reservoir.svg" alt="Illustrated banner for the Pymatuning Reservoir musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio / Pennsylvania</span></a>
+    <div class="body">
+      <div class="place">Crawford County, PA &amp; Ashtabula County, OH</div>
+      <h3><a href="./pymatuning-reservoir.html">Pymatuning Reservoir Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to the 17,088-acre Ohio–Pennsylvania border reservoir, from a trailer-friendly Meadville basecamp with walkable beer, Espyville and Linesville launches, and the 20 HP limit.</p>
+      <ul class="facts">
+      <li><div><b>Holiday Inn Express</b><span>Meadville Exit 147A · outdoor lot allows trailers &amp; trucks</span></div></li>
+      <li><div><b>~17.7 mi · ~30 min</b><span>Hotel → Espyville Launch</span></div></li>
+      <li><div><b>20 HP limit</b><span>PA DCNR &amp; ODNR · 9.9 HP legal</span></div></li>
+      <li><div><b>~0.3 mi walk</b><span>Applebee’s Grill + Bar · beer, open daily</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./pymatuning-reservoir.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/pymatuning-reservoir-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  </div>
+</section>
+<section class="state-section" id="west-virginia" aria-labelledby="west-virginia-heading">
+  <div class="state-head">
+    <div>
+      <p class="state-kicker">State guides</p>
+      <h2 id="west-virginia-heading">West Virginia <span>(3)</span></h2>
+      
+    </div>
+    <button class="zoom-state" type="button" data-zoom-state="west-virginia">Zoom map to West Virginia</button>
+  </div>
+  <div class="grid">
+  <article class="card" data-cat="west-virginia" data-state="west-virginia">
+    <a class="art" href="./burnsville-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-burnsville-lake.svg" alt="Illustrated banner for the Burnsville Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · West Virginia</span></a>
+    <div class="body">
+      <div class="place">Braxton County</div>
+      <h3><a href="./burnsville-lake.html">Burnsville Lake Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to Burnsville Lake’s 968-acre musky water, from a trailer-friendly Weston basecamp with on-site beer and the year-round Riffle Run launch.</p>
+      <ul class="facts">
+      <li><div><b>Quality Inn Weston</b><span>Exit 99 · RV, bus &amp; truck parking for trailers</span></div></li>
+      <li><div><b>~24.0 mi · ~33 min</b><span>Hotel → Riffle Run Day Use launch</span></div></li>
+      <li><div><b>Unlimited HP</b><span>WVDNR U* · marked no-wake and speed zones</span></div></li>
+      <li><div><b>On-site</b><span>Weston Lounge &amp; Grill · beer, open daily</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./burnsville-lake.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/burnsville-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="west-virginia" data-state="west-virginia">
+    <a class="art" href="./stonecoal-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-stonecoal-lake.svg" alt="Illustrated banner for the Stonecoal Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · West Virginia</span></a>
+    <div class="body">
+      <div class="place">Lewis &amp; Upshur Counties</div>
+      <h3><a href="./stonecoal-lake.html">Stonecoal Lake Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to Stonecoal Lake’s clear, deep trophy water, from a trailer-friendly Weston basecamp with on-site beer, the West End and Brushy Fork ramps, and the 10 HP limit.</p>
+      <ul class="facts">
+      <li><div><b>Quality Inn Weston</b><span>Exit 99 · RV, bus &amp; truck parking for trailers</span></div></li>
+      <li><div><b>5.4–10.4 mi · 11–27 min</b><span>Hotel → West End &amp; Brushy Fork ramps</span></div></li>
+      <li><div><b>10 HP limit</b><span>WVDNR maximum · 9.9 HP legal to run</span></div></li>
+      <li><div><b>On-site</b><span>Weston Lounge &amp; Grill · beer, open daily</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./stonecoal-lake.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/stonecoal-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-cat="west-virginia" data-state="west-virginia">
+    <a class="art" href="./stonewall-jackson-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-stonewall-jackson-lake.svg" alt="Illustrated banner for the Stonewall Jackson Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · West Virginia</span></a>
+    <div class="body">
+      <div class="place">Lewis County</div>
+      <h3><a href="./stonewall-jackson-lake.html">Stonewall Jackson Lake Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to West Virginia’s 2,650-acre trophy musky lake, from a trailer-friendly Weston basecamp with on-site beer, Vandalia Bay and resort marina launches, and the 52-inch minimum.</p>
+      <ul class="facts">
+      <li><div><b>Quality Inn Weston</b><span>Exit 99 · RV, bus &amp; truck parking for trailers</span></div></li>
+      <li><div><b>6.5–12.7 mi · 20–21 min</b><span>Hotel → Vandalia Bay &amp; Resort Marina</span></div></li>
+      <li><div><b>Unlimited HP</b><span>WVDNR U* · marked no-wake and speed zones</span></div></li>
+      <li><div><b>On-site</b><span>Weston Lounge &amp; Grill · beer, open daily</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./stonewall-jackson-lake.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/stonewall-jackson-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
+  </div>
+</section>
 </div>
 </main>
 <footer class="site-foot"><div class="wrap"><span>Travel Guides · Musky fishing trips &amp; weekend getaways</span><span>Every guide includes a printable PDF · <a href="./index.html">All guides</a></span></div></footer>
+<link rel="stylesheet" href="./assets/leaflet/leaflet.css">
+<script src="./assets/leaflet/leaflet.js"></script>
+<script>
+(function(){
+  var places = [{"slug": "cave-run-lake", "name": "Cave Run Lake", "state": "Kentucky", "states": ["kentucky"], "lat": 38.0914, "lon": -83.4969, "pin": "Alfrey Boat Ramp", "highlight": "40″ min · 1/day · no HP cap", "guide": "./cave-run-lake.html", "pdf": "./pdfs/cave-run-lake-musky-travel-guide.pdf"}, {"slug": "green-river-lake", "name": "Green River Lake", "state": "Kentucky", "states": ["kentucky"], "lat": 37.2919, "lon": -85.2883, "pin": "Smith Ridge Ramp", "highlight": "40″ min · 1/day · no HP cap", "guide": "./green-river-lake.html", "pdf": "./pdfs/green-river-lake-musky-travel-guide.pdf"}, {"slug": "kinniconick-creek", "name": "Kinniconick Creek", "state": "Kentucky", "states": ["kentucky"], "lat": 38.6165, "lon": -83.1552, "pin": "Garrison, Ohio River mouth", "highlight": "30″ min · 1/day · stream musky", "guide": "./kinniconick-creek.html", "pdf": "./pdfs/kinniconick-creek-winter-musky-guide.pdf"}, {"slug": "alum-creek-lake", "name": "Alum Creek Lake", "state": "Ohio", "states": ["ohio"], "lat": 40.197, "lon": -82.9493, "pin": "Main-basin ramp, Africa Road", "highlight": "Unlimited HP · no-wake north of US-36", "guide": "./alum-creek-lake.html", "pdf": "./pdfs/alum-creek-lake-musky-travel-guide.pdf"}, {"slug": "cj-brown-reservoir", "name": "C.J. Brown Reservoir", "state": "Ohio", "states": ["ohio"], "lat": 39.95309, "lon": -83.73022, "pin": "Buck Creek State Park ramp", "highlight": "Unlimited HP", "guide": "./cj-brown-reservoir.html", "pdf": "./pdfs/cj-brown-reservoir-musky-travel-guide.pdf"}, {"slug": "leesville-lake", "name": "Leesville Lake", "state": "Ohio", "states": ["ohio"], "lat": 40.4653, "lon": -81.1901, "pin": "South Fork ramp", "highlight": "10 HP limit", "guide": "./leesville-lake.html", "pdf": "./pdfs/leesville-lake-musky-travel-guide.pdf"}, {"slug": "piedmont-lake", "name": "Piedmont Lake", "state": "Ohio", "states": ["ohio"], "lat": 40.1333, "lon": -81.1712, "pin": "MWCD ramp, Reynolds Road", "highlight": "10 HP limit", "guide": "./piedmont-lake.html", "pdf": "./pdfs/piedmont-lake-musky-travel-guide.pdf"}, {"slug": "pymatuning-reservoir", "name": "Pymatuning Reservoir", "state": "Ohio / Pennsylvania", "states": ["ohio", "pennsylvania"], "lat": 41.60877, "lon": -80.50145, "pin": "Espyville Launch", "highlight": "20 HP limit · 30″ min", "guide": "./pymatuning-reservoir.html", "pdf": "./pdfs/pymatuning-reservoir-musky-travel-guide.pdf"}, {"slug": "salt-fork-lake", "name": "Salt Fork Lake", "state": "Ohio", "states": ["ohio"], "lat": 40.11352, "lon": -81.55077, "pin": "Morning Glory Launch", "highlight": "Unlimited HP", "guide": "./salt-fork-lake.html", "pdf": "./pdfs/salt-fork-lake-musky-travel-guide.pdf"}, {"slug": "west-branch-reservoir", "name": "West Branch Reservoir", "state": "Ohio", "states": ["ohio"], "lat": 41.13411, "lon": -81.13958, "pin": "West Boat Ramp", "highlight": "Unlimited HP", "guide": "./west-branch-reservoir.html", "pdf": "./pdfs/west-branch-reservoir-musky-travel-guide.pdf"}, {"slug": "buffalo-creek", "name": "Buffalo Creek", "state": "Pennsylvania", "states": ["pennsylvania"], "lat": 40.6724, "lon": -79.692, "pin": "Freeport Public Boat Ramp", "highlight": "No HP limit", "guide": "./buffalo-creek.html", "pdf": "./pdfs/buffalo-creek-freeport-musky-travel-guide.pdf"}, {"slug": "burnsville-lake", "name": "Burnsville Lake", "state": "West Virginia", "states": ["west-virginia"], "lat": 38.84205, "lon": -80.61352, "pin": "Riffle Run launch", "highlight": "Unlimited HP", "guide": "./burnsville-lake.html", "pdf": "./pdfs/burnsville-lake-musky-travel-guide.pdf"}, {"slug": "stonecoal-lake", "name": "Stonecoal Lake", "state": "West Virginia", "states": ["west-virginia"], "lat": 38.97762, "lon": -80.37905, "pin": "West End ramp", "highlight": "10 HP limit", "guide": "./stonecoal-lake.html", "pdf": "./pdfs/stonecoal-lake-musky-travel-guide.pdf"}, {"slug": "stonewall-jackson-lake", "name": "Stonewall Jackson Lake", "state": "West Virginia", "states": ["west-virginia"], "lat": 38.95556, "lon": -80.43259, "pin": "Vandalia Bay launch", "highlight": "Unlimited HP · 52″ min", "guide": "./stonewall-jackson-lake.html", "pdf": "./pdfs/stonewall-jackson-lake-musky-travel-guide.pdf"}];
+  var mapEl = document.getElementById('guide-map');
+  if (!window.L || !mapEl) {
+    var fb = document.getElementById('map-fallback');
+    if (fb) fb.style.display = 'block';
+    if (mapEl) mapEl.style.display = 'none';
+    return;
+  }
+  var map = L.map(mapEl, { scrollWheelZoom: false });
+  var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ',
+    maxZoom: 18
+  });
+  var fallbackTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 18
+  });
+  var tileErrors = 0;
+  tiles.on('tileerror', function(){
+    tileErrors += 1;
+    if (tileErrors === 3 && !map.hasLayer(fallbackTiles)) {
+      map.removeLayer(tiles);
+      fallbackTiles.addTo(map);
+    }
+  });
+  tiles.addTo(map);
+
+  function pinClass(p) {
+    if (p.states.length > 1) return 'border';
+    if (p.states[0] === 'kentucky') return 'ky';
+    if (p.states[0] === 'ohio') return 'oh';
+    if (p.states[0] === 'pennsylvania') return 'pa';
+    return 'wv';
+  }
+  var markers = [];
+  places.forEach(function(p) {
+    var icon = L.divIcon({ className: 'pin-wrap', html: '<div class="pin ' + pinClass(p) + '" title="' + p.name + '"></div>', iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10] });
+    var html = '<div class="map-pop"><div class="pop-state">' + p.state + '</div><h3>' + p.name + '</h3><p>' + p.highlight + '<br>' + p.pin + '</p><div class="pop-actions"><a class="pop-guide" href="' + p.guide + '">Open Travel Guide →</a><a class="pop-pdf" href="' + p.pdf + '" target="_blank" rel="noopener">PDF</a></div></div>';
+    var m = L.marker([p.lat, p.lon], { icon: icon, title: p.name, alt: p.name }).addTo(map).bindPopup(html, { autoPan: true, autoPanPadding: [18, 18], keepInView: true, maxWidth: 230 });
+    m.place = p;
+    markers.push(m);
+  });
+
+  function boundsFor(state) {
+    var pts = markers.filter(function(m) { return state === 'all' || m.place.states.indexOf(state) !== -1; }).map(function(m) { return m.getLatLng(); });
+    return L.latLngBounds(pts);
+  }
+  function fit(state) {
+    var b = boundsFor(state);
+    if (!b.isValid()) return;
+    map.fitBounds(b, { padding: [36, 36], maxZoom: state === 'all' ? 8 : 10 });
+  }
+  function setPressed(state) {
+    document.querySelectorAll('[data-state-jump]').forEach(function(btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-state-jump') === state ? 'true' : 'false');
+    });
+  }
+  fit('all');
+  document.querySelectorAll('[data-state-jump]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var state = btn.getAttribute('data-state-jump');
+      setPressed(state);
+      fit(state);
+      if (state !== 'all') {
+        var sec = document.getElementById(state);
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  document.querySelectorAll('[data-zoom-state]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var state = btn.getAttribute('data-zoom-state');
+      setPressed(state);
+      fit(state);
+      document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  window.addEventListener('load', function() { map.invalidateSize(); fit('all'); });
+})();
+</script>
 <script>
 (function(){
   var b=document.getElementById('themeToggle');

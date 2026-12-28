@@ -603,7 +603,7 @@ a { color:inherit; }
   pills.forEach(function(p){p.addEventListener('click',function(){
     var f=p.getAttribute('data-filter');
     pills.forEach(function(q){q.setAttribute('aria-pressed', q===p?'true':'false');});
-    document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden = !(f==='all'||c.getAttribute('data-cat')===f);});
+    document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden = !(f==='all'||c.getAttribute('data-cat').split(/\s+/).includes(f));});
   });});
   // wrap wide tables so they scroll horizontally on small screens
   var scrollers=[];

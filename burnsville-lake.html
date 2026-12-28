@@ -617,7 +617,7 @@ a { color:inherit; }
   </div>
 </div>
   </div></article>
-  <div class="guide-end"><a class="btn btn-ghost" href="./stonecoal-lake.html">← Stonecoal Lake · West Virginia</a><a class="btn btn-primary" href="./pdfs/burnsville-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download Printable PDF</a><a class="btn btn-ghost" href="./index.html">All Travel Guides →</a></div>
+  <div class="guide-end"><a class="btn btn-ghost" href="./stonecoal-lake.html">← Stonecoal Lake · West Virginia</a><a class="btn btn-primary" href="./pdfs/burnsville-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download Printable PDF</a><a class="btn btn-ghost" href="./pymatuning-reservoir.html">Pymatuning Reservoir · Ohio / Pennsylvania →</a></div>
 </main>
 <footer class="site-foot"><div class="wrap"><span>Travel Guides · Musky fishing trips &amp; weekend getaways</span><span>Every guide includes a printable PDF · <a href="./index.html">All guides</a></span></div></footer>
 <script>
@@ -629,7 +629,7 @@ a { color:inherit; }
   pills.forEach(function(p){p.addEventListener('click',function(){
     var f=p.getAttribute('data-filter');
     pills.forEach(function(q){q.setAttribute('aria-pressed', q===p?'true':'false');});
-    document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden = !(f==='all'||c.getAttribute('data-cat')===f);});
+    document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden = !(f==='all'||c.getAttribute('data-cat').split(/\s+/).includes(f));});
   });});
   // wrap wide tables so they scroll horizontally on small screens
   var scrollers=[];

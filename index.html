@@ -149,18 +149,18 @@ a { color:inherit; }
   <div class="wrap">
     <div class="kicker">Field Notes &amp; Trip Plans</div>
     <h1>Travel <em>Guides</em></h1>
-    <p class="lead">Eleven hand-built musky fishing travel guides for Ohio, Kentucky, Pennsylvania and West Virginia, with verified addresses, boat ramps, truck-and-boat-friendly lodging, walkable beer and dining, and on-the-water strategy.</p>
-    <div class="hero-meta"><span><b>11</b> guides</span><span><b>6</b> Ohio musky waters</span><span><b>1</b> Kentucky creek</span><span><b>1</b> Pennsylvania river</span><span><b>3</b> West Virginia lakes</span><span>Printable PDFs included</span></div>
+    <p class="lead">Twelve hand-built musky fishing travel guides for Ohio, Kentucky, Pennsylvania and West Virginia, with verified addresses, boat ramps, truck-and-boat-friendly lodging, walkable beer and dining, and on-the-water strategy.</p>
+    <div class="hero-meta"><span><b>12</b> guides</span><span><b>7</b> Ohio musky waters</span><span><b>1</b> Kentucky creek</span><span><b>2</b> Pennsylvania waters</span><span><b>3</b> West Virginia lakes</span><span>Printable PDFs included</span></div>
   </div>
 </section>
 <div class="wrap">
   <div class="toolbar">
     <div><h2>All Guides</h2><p class="sub">Pick a destination to read online or download the printable PDF.</p></div>
     <div class="pills" role="group" aria-label="Filter guides by category">
-      <button class="pill" type="button" data-filter="all" aria-pressed="true">All Guides (11)</button>
-      <button class="pill" type="button" data-filter="ohio" aria-pressed="false">Ohio (6)</button>
+      <button class="pill" type="button" data-filter="all" aria-pressed="true">All Guides (12)</button>
+      <button class="pill" type="button" data-filter="ohio" aria-pressed="false">Ohio (7)</button>
       <button class="pill" type="button" data-filter="kentucky" aria-pressed="false">Kentucky (1)</button>
-      <button class="pill" type="button" data-filter="pennsylvania" aria-pressed="false">Pennsylvania (1)</button>
+      <button class="pill" type="button" data-filter="pennsylvania" aria-pressed="false">Pennsylvania (2)</button>
       <button class="pill" type="button" data-filter="west-virginia" aria-pressed="false">West Virginia (3)</button>
     </div>
   </div>
@@ -363,6 +363,24 @@ a { color:inherit; }
       </div>
     </div>
   </article>
+  <article class="card" data-cat="ohio pennsylvania">
+    <a class="art" href="./pymatuning-reservoir.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-pymatuning-reservoir.svg" alt="Illustrated banner for the Pymatuning Reservoir musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio / Pennsylvania</span></a>
+    <div class="body">
+      <div class="place">Crawford County, PA &amp; Ashtabula County, OH</div>
+      <h3><a href="./pymatuning-reservoir.html">Pymatuning Reservoir Musky Weekend</a></h3>
+      <p class="hook">A 9.9 HP field guide to the 17,088-acre Ohio–Pennsylvania border reservoir, from a trailer-friendly Meadville basecamp with walkable beer, Espyville and Linesville launches, and the 20 HP limit.</p>
+      <ul class="facts">
+      <li><div><b>Holiday Inn Express</b><span>Meadville Exit 147A · outdoor lot allows trailers &amp; trucks</span></div></li>
+      <li><div><b>~17.7 mi · ~30 min</b><span>Hotel → Espyville Launch</span></div></li>
+      <li><div><b>20 HP limit</b><span>PA DCNR &amp; ODNR · 9.9 HP legal</span></div></li>
+      <li><div><b>~0.3 mi walk</b><span>Applebee’s Grill + Bar · beer, open daily</span></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="./pymatuning-reservoir.html">Read Guide</a>
+        <a class="btn btn-ghost" href="./pdfs/pymatuning-reservoir-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</a>
+      </div>
+    </div>
+  </article>
   </div>
 </div>
 </main>
@@ -376,7 +394,7 @@ a { color:inherit; }
   pills.forEach(function(p){p.addEventListener('click',function(){
     var f=p.getAttribute('data-filter');
     pills.forEach(function(q){q.setAttribute('aria-pressed', q===p?'true':'false');});
-    document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden = !(f==='all'||c.getAttribute('data-cat')===f);});
+    document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden = !(f==='all'||c.getAttribute('data-cat').split(/\s+/).includes(f));});
   });});
   // wrap wide tables so they scroll horizontally on small screens
   var scrollers=[];

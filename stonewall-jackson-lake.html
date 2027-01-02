@@ -211,6 +211,10 @@ a { color:inherit; }
 .guide-doc .contacts-list { font-size:8.42pt; line-height: 1.36; color: #D7E5DF; }
 .guide-doc .contacts-list strong { color: #FFFFFF; }
 .guide-doc .page-foot { padding: 0.06in 0.40in 0.11in 0.40in; display: flex; justify-content: space-between; font-size:7.87pt; color: #6B7872; border-top: 1px solid #E3E8E5; }
+.guide-doc .guide-card { display:grid; grid-template-columns:1fr 2.2fr; gap:14px; padding:7px 11px; align-items:center; }
+.guide-doc .guide-card h3 { font-size:13.42pt; margin-bottom:4px; }
+.guide-doc .guide-card p { font-size:9.76pt; line-height:1.38; }
+.guide-doc .guide-card a { color:inherit; text-decoration:none; }
 /* ---- responsive overrides ---- */
 
 /* Screen adaptation of the print layout */
@@ -244,6 +248,38 @@ a { color:inherit; }
   .guide-doc table.dir-table { min-width:620px; }
   .guide-doc table.bait-table { min-width:560px; }
 }
+
+.feature-story { background:var(--paper); border-bottom:1px solid var(--line); }
+.feature-story .wrap { padding:26px 0 28px; }
+.feature-card { display:grid; grid-template-columns: 300px 1fr; gap:28px; align-items:center; background:var(--forest); color:#F6F2EA; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(20,48,42,.18); border:1px solid rgba(226,168,107,.35); }
+.feature-card .feature-thumb { display:block; align-self:stretch; min-height:210px; position:relative; }
+.feature-card .feature-thumb img { width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0; }
+.feature-card .feature-copy { padding:24px 30px 26px 0; }
+.feature-card .kicker { display:inline-flex; align-items:center; gap:8px; font-family:var(--sans); font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#E2A86B; }
+.feature-card .kicker::before { content:""; width:26px; height:2px; background:#E2A86B; display:inline-block; }
+.feature-card h2 { font-family:var(--serif); font-size:clamp(1.7rem, 3.2vw, 2.35rem); line-height:1.1; margin:8px 0 8px; color:#F6F2EA; }
+.feature-card h2 a { color:inherit; text-decoration:none; }
+.feature-card p { font-family:var(--serif); font-size:1.02rem; line-height:1.5; color:rgba(246,242,234,.86); max-width:64ch; margin:0 0 16px; }
+.feature-card .feature-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.feature-card .btn-primary { background:#E2A86B; color:#14201C; border-color:#E2A86B; }
+.feature-card .btn-ghost { color:#F6F2EA; border-color:rgba(246,242,234,.45); background:transparent; }
+.feature-card .btn-ghost:hover { border-color:#E2A86B; }
+.feature-badge { position:absolute; right:12px; top:12px; z-index:2; background:#C27D38; color:#fff; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:4px 9px; border-radius:999px; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.card .art { position:relative; }
+@media (max-width: 720px) {
+  .feature-card { grid-template-columns: 1fr; gap:0; }
+  .feature-card .feature-thumb { min-height:0; aspect-ratio: 16 / 9; }
+  .feature-card .feature-copy { padding:20px 20px 22px; }
+}
+@media print { .feature-story { display:none !important; } }
+@media (min-width: 721px) {
+  .feature-card.feature-card-portrait { grid-template-columns: minmax(300px, 380px) 1fr; }
+  .feature-card.feature-card-portrait .feature-thumb { align-self:center; aspect-ratio:4 / 3; min-height:0; }
+}
+.feature-card.feature-card-portrait .feature-thumb { align-self:stretch; aspect-ratio:auto; min-height:210px; height:auto; }
+@media (max-width:720px) { .feature-card.feature-card-portrait .feature-thumb { aspect-ratio:4 / 3; min-height:0; } }
+.feature-card.feature-card-portrait .feature-thumb img { object-fit:contain; background:#12352f; }
+
 </style>
 </head>
 <body>
@@ -253,6 +289,20 @@ a { color:inherit; }
   <div class="crumbs"><a href="./index.html">Travel Guides</a><span class="sep">/</span><span>Musky Fishing · West Virginia</span><span class="sep">/</span><span>Stonewall Jackson Lake · West Virginia</span></div>
   <a class="btn btn-primary" href="./pdfs/stonewall-jackson-lake-musky-travel-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Printable PDF</a>
 </div></div>
+<section class="feature-story" aria-label="Feature story"><div class="wrap">
+  <div class="feature-card feature-card-portrait">
+    <a class="feature-thumb" href="./articles/stonewall-jackson-musky-feature.html" tabindex="-1" aria-hidden="true"><img src="./articles/img/stonewall-jackson-feature-thumb.jpg" alt="" width="800" height="600" loading="lazy"></a>
+    <div class="feature-copy">
+      <div class="kicker">Feature Story · Stillwater Angler</div>
+      <h2><a href="./articles/stonewall-jackson-musky-feature.html">Chasing 52-Inch Giants</a></h2>
+      <p>A Stillwater Angler magazine feature on Stonewall Jackson Lake’s muskellunge: the Corps reservoir near Weston, WVDNR’s stocking program and limits, the Skin Creek and West Fork arms, ramps, the tailwater, seasonal patterns, lures, and guide Chase Gibson.</p>
+      <div class="feature-actions">
+        <a class="btn btn-primary" href="./articles/stonewall-jackson-musky-feature.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Read the feature</a>
+        <a class="btn btn-ghost" href="./pdfs/stonewall-jackson-musky-feature.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
+      </div>
+    </div>
+  </div>
+</div></section>
 <main id="main" class="guide-shell">
   <article class="guide-frame"><div class="guide-doc guide-musky">
 <!-- ============================ PAGE 1 ============================ -->
@@ -581,6 +631,23 @@ a { color:inherit; }
             <div class="slot"><div class="t">9:45 AM</div><div>As boat traffic builds, stay in timbered coves and marked no-wake water. Keep fights short in warm water.</div></div>
             <div class="slot"><div class="t">1:30 PM</div><div>Load out, pull the drain plug, inspect the trailer, and head home&mdash;or stop for lunch at Weston Lounge &amp; Grill.</div></div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="musky-guide">
+      <div class="sec-head">
+        <h2>Musky Guide</h2>
+        <div class="tag">Guided Trips on Stonewall Jackson Lake</div>
+      </div>
+      <div class="card copper guide-card">
+        <div>
+          <h3>Chase Gibson</h3>
+          <p>Gibson&rsquo;s Guide Service &bull; Horner, WV</p>
+        </div>
+        <div>
+          <p style="margin-bottom:4px;">For a guided day on Stonewall Jackson Lake, we highly recommend <strong>Chase Gibson</strong>, a local guide who knows this lake&rsquo;s muskies as well as anyone.</p>
+          <p><strong>Phone:</strong> <a href="tel:+13048166607">(304) 816-6607</a> &nbsp;&bull;&nbsp; <strong>Facebook:</strong> <a href="https://www.facebook.com/p/Gibsons-Guide-Service-100064020486560/">Gibson&rsquo;s Guide Service</a></p>
         </div>
       </div>
     </div>

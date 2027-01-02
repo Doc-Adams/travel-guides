@@ -188,6 +188,31 @@ a { color:inherit; }
   .map-band { padding-top:24px; }
   .state-head { align-items:flex-start; }
 }
+
+.feature-story { background:var(--paper); border-bottom:1px solid var(--line); }
+.feature-story .wrap { padding:26px 0 28px; }
+.feature-card { display:grid; grid-template-columns: 300px 1fr; gap:28px; align-items:center; background:var(--forest); color:#F6F2EA; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(20,48,42,.18); border:1px solid rgba(226,168,107,.35); }
+.feature-card .feature-thumb { display:block; align-self:stretch; min-height:210px; position:relative; }
+.feature-card .feature-thumb img { width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0; }
+.feature-card .feature-copy { padding:24px 30px 26px 0; }
+.feature-card .kicker { display:inline-flex; align-items:center; gap:8px; font-family:var(--sans); font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#E2A86B; }
+.feature-card .kicker::before { content:""; width:26px; height:2px; background:#E2A86B; display:inline-block; }
+.feature-card h2 { font-family:var(--serif); font-size:clamp(1.7rem, 3.2vw, 2.35rem); line-height:1.1; margin:8px 0 8px; color:#F6F2EA; }
+.feature-card h2 a { color:inherit; text-decoration:none; }
+.feature-card p { font-family:var(--serif); font-size:1.02rem; line-height:1.5; color:rgba(246,242,234,.86); max-width:64ch; margin:0 0 16px; }
+.feature-card .feature-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.feature-card .btn-primary { background:#E2A86B; color:#14201C; border-color:#E2A86B; }
+.feature-card .btn-ghost { color:#F6F2EA; border-color:rgba(246,242,234,.45); background:transparent; }
+.feature-card .btn-ghost:hover { border-color:#E2A86B; }
+.feature-badge { position:absolute; right:12px; top:12px; z-index:2; background:#C27D38; color:#fff; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:4px 9px; border-radius:999px; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.card .art { position:relative; }
+@media (max-width: 720px) {
+  .feature-card { grid-template-columns: 1fr; gap:0; }
+  .feature-card .feature-thumb { min-height:0; aspect-ratio: 16 / 9; }
+  .feature-card .feature-copy { padding:20px 20px 22px; }
+}
+@media print { .feature-story { display:none !important; } }
+
 </style>
 </head>
 <body>
@@ -346,7 +371,7 @@ a { color:inherit; }
     </div>
   </article>
   <article class="card" data-cat="ohio" data-state="ohio">
-    <a class="art" href="./leesville-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-leesville-lake.svg" alt="Header of the Leesville Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
+    <a class="art" href="./leesville-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-leesville-lake.svg" alt="Header of the Leesville Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span><span class="feature-badge">Feature</span></a>
     <div class="body">
       <div class="place">Carroll & Tuscarawas Counties</div>
       <h3><a href="./leesville-lake.html">Leesville Lake Musky Weekend</a></h3>
@@ -364,7 +389,7 @@ a { color:inherit; }
     </div>
   </article>
   <article class="card" data-cat="ohio" data-state="ohio">
-    <a class="art" href="./piedmont-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-piedmont-lake.svg" alt="Header of the Piedmont Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span></a>
+    <a class="art" href="./piedmont-lake.html" tabindex="-1" aria-hidden="true"><img src="./assets/card-piedmont-lake.svg" alt="Header of the Piedmont Lake musky travel guide" width="1100" height="300"><span class="chip">Musky Fishing · Ohio</span><span class="feature-badge">Feature</span></a>
     <div class="body">
       <div class="place">Belmont, Guernsey & Harrison Counties</div>
       <h3><a href="./piedmont-lake.html">Piedmont Lake Musky Weekend</a></h3>

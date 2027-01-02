@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forks Full of Teeth · Leesville Lake Musky Feature</title>
+<meta name="description" content="A Stillwater Angler magazine feature on Leesville Lake’s muskellunge: the C-shaped lake and its two forks, stocking, seasonal patterns, clear-water lure choices, and a trip-planning guide.">
+<meta name="theme-color" content="#14302A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2314302A'/%3E%3Cpath d='M16 4.5 19.2 16 16 27.5 12.8 16Z' fill='%23E2A86B'/%3E%3Cpath d='M4.5 16 16 12.8 27.5 16 16 19.2Z' fill='%23F6F2EA'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('tg-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root {
+  --paper:#F6F2EA; --paper-2:#EFE9DD; --card:#FFFDF9; --ink:#1B2420; --muted:#5C665F; --line:#E1D9CA;
+  --forest:#14302A; --forest-2:#1E463B; --slate:#23414F; --amber:#C27D38; --amber-2:#E2A86B; --amber-ink:#8A5320;
+  --shadow:0 1px 2px rgba(20,48,42,.05), 0 10px 30px -18px rgba(20,48,42,.35);
+  --shadow-h:0 2px 4px rgba(20,48,42,.06), 0 22px 44px -20px rgba(20,48,42,.45);
+  --serif:'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif; --sans:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper:#0F1715; --paper-2:#15201D; --card:#172320; --ink:#ECE7DC; --muted:#A6B0A9; --line:#2A3A35;
+  --forest:#0B1412; --forest-2:#122420; --amber-ink:#E2A86B;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+  --shadow-h:0 2px 4px rgba(0,0,0,.35), 0 22px 44px -20px rgba(0,0,0,.9);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.55; }
+img, svg { max-width:100%; }
+a { color:inherit; }
+.wrap { width:min(1180px, calc(100% - 40px)); margin-inline:auto; }
+.skip { position:absolute; left:-9999px; } .skip:focus { left:12px; top:12px; background:#fff; padding:8px 12px; z-index:99; }
+
+/* Top bar */
+.topbar { position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter:saturate(160%) blur(12px); border-bottom:1px solid var(--line); }
+.topbar .wrap { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:62px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--serif); font-weight:700; font-size:1.15rem; letter-spacing:-.01em; }
+.brand svg { width:28px; height:28px; flex:none; }
+.brand small { font-family:var(--sans); font-weight:600; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--amber-ink); display:block; line-height:1; margin-bottom:2px; }
+.topnav { display:flex; align-items:center; gap:8px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:999px; padding:9px 16px; font:600 .9rem/1 var(--sans); text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease; white-space:nowrap; }
+.btn:focus-visible, .pill:focus-visible, .theme-toggle:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.btn-primary { background:var(--forest); color:#F8F4EC; }
+.btn-primary:hover { background:var(--forest-2); transform:translateY(-1px); }
+[data-theme="dark"] .btn-primary { background:var(--amber); color:#14201C; }
+.btn-ghost { border-color:var(--line); background:var(--card); color:var(--ink); }
+.btn-ghost:hover { border-color:var(--amber); color:var(--amber-ink); transform:translateY(-1px); }
+.btn svg { width:16px; height:16px; }
+.theme-toggle { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); display:inline-grid; place-items:center; cursor:pointer; }
+.theme-toggle svg { width:18px; height:18px; }
+.theme-toggle .moon { display:none; } [data-theme="dark"] .theme-toggle .moon { display:block; } [data-theme="dark"] .theme-toggle .sun { display:none; }
+.back { font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px; color:var(--ink); padding:8px 4px; }
+.back:hover { color:var(--amber-ink); }
+
+/* Home hero */
+.hero-home { position:relative; overflow:hidden; background:var(--forest); color:#F4EFE5; isolation:isolate; }
+.hero-home .bg { position:absolute; inset:0; z-index:-2; background:url('./assets/hero-home.jpg') center 55%/cover no-repeat; opacity:.42; filter:saturate(.8); }
+.hero-home::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(100deg, rgba(12,30,26,.94) 0%, rgba(15,38,33,.82) 45%, rgba(20,48,42,.55) 100%); }
+.hero-home .wrap { padding:84px 0 64px; position:relative; }
+.kicker { font:700 .74rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--amber-2); }
+.hero-home h1 { font-family:var(--serif); font-weight:700; font-size:clamp(2.8rem, 7vw, 5.2rem); line-height:.98; letter-spacing:-.025em; margin:16px 0 18px; }
+.hero-home h1 em { font-style:italic; color:var(--amber-2); }
+.hero-home p.lead { max-width:620px; font-size:clamp(1.02rem, 1.6vw, 1.2rem); color:#D9E2DC; margin:0 0 26px; }
+.hero-meta { display:flex; flex-wrap:wrap; gap:10px 22px; font-size:.9rem; color:#C9D6CF; }
+.hero-meta span { display:inline-flex; align-items:center; gap:8px; }
+.hero-meta b { color:#fff; font-weight:700; }
+.topo { position:absolute; right:-60px; bottom:-80px; width:520px; opacity:.22; pointer-events:none; }
+
+/* Filters */
+.toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:52px 0 22px; }
+.toolbar h2 { font-family:var(--serif); font-size:1.9rem; margin:0; letter-spacing:-.015em; }
+.toolbar .sub { color:var(--muted); margin:4px 0 0; font-size:.95rem; }
+.pills { display:flex; gap:8px; flex-wrap:wrap; }
+.pill { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:9px 15px; font:600 .88rem/1 var(--sans); cursor:pointer; transition:all .18s ease; }
+.pill:hover { border-color:var(--amber); }
+.pill[aria-pressed="true"] { background:var(--forest); border-color:var(--forest); color:#F8F4EC; }
+[data-theme="dark"] .pill[aria-pressed="true"] { background:var(--amber); border-color:var(--amber); color:#14201C; }
+
+/* Cards */
+.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; padding-bottom:70px; }
+.card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.card:hover { transform:translateY(-4px); box-shadow:var(--shadow-h); border-color:color-mix(in srgb, var(--amber) 55%, var(--line)); }
+.card[hidden] { display:none; }
+.card .art { position:relative; display:block; aspect-ratio: 1100 / 300; overflow:hidden; background:var(--forest); }
+.card .art img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+.card:hover .art img { transform:scale(1.035); }
+.card .art.photo { aspect-ratio: 1100 / 300; }
+.card .chip { position:absolute; left:14px; top:14px; background:rgba(255,253,249,.94); color:#14302A; font:700 .68rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; padding:7px 10px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.card .body { padding:20px 22px 22px; display:flex; flex-direction:column; flex:1; }
+.card .place { font:700 .7rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--amber-ink); margin-bottom:8px; }
+.card h3 { font-family:var(--serif); font-size:1.5rem; line-height:1.12; letter-spacing:-.012em; margin:0 0 10px; }
+.card h3 a { text-decoration:none; }
+.card h3 a:hover { color:var(--amber-ink); }
+.card p.hook { margin:0 0 16px; color:var(--muted); font-size:.95rem; }
+.facts { list-style:none; margin:0 0 20px; padding:14px 0 0; border-top:1px dashed var(--line); display:grid; gap:9px; }
+.facts li { display:grid; grid-template-columns: 14px 1fr; gap:9px; align-items:start; font-size:.88rem; }
+.facts li::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--amber); margin-top:.5em; }
+.facts b { display:block; font-weight:700; color:var(--ink); }
+.facts span { color:var(--muted); }
+.card .actions { margin-top:auto; display:flex; gap:10px; }
+.card .actions .btn { flex:1; }
+
+/* Footer */
+.site-foot { border-top:1px solid var(--line); background:var(--paper-2); }
+.site-foot .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:26px 0; color:var(--muted); font-size:.88rem; }
+.site-foot a { color:var(--ink); font-weight:600; text-decoration:none; }
+.site-foot a:hover { color:var(--amber-ink); }
+
+/* Guide pages */
+.guide-head { background:var(--paper-2); border-bottom:1px solid var(--line); }
+.guide-head .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 0; font-size:.9rem; }
+.crumbs { color:var(--muted); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.crumbs a { text-decoration:none; font-weight:600; color:var(--ink); }
+.crumbs a:hover { color:var(--amber-ink); }
+.crumbs .sep { opacity:.5; }
+.guide-shell { padding:34px 0 60px; }
+.guide-frame { width:min(1040px, calc(100% - 32px)); margin-inline:auto; background:#fff; border-radius:14px; overflow:hidden; box-shadow:var(--shadow-h); border:1px solid var(--line); }
+.guide-doc { width:100% !important; background:#fff; }
+.guide-end { width:min(1040px, calc(100% - 32px)); margin:26px auto 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; }
+
+@media (max-width: 980px) { .grid { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width: 660px) {
+  .wrap { width:calc(100% - 28px); }
+  .grid { grid-template-columns:1fr; gap:20px; }
+  .hero-home .wrap { padding:56px 0 46px; }
+  .topo { display:none; }
+  .toolbar { margin-top:36px; }
+  .topbar .wrap { min-height:56px; }
+  .btn { padding:9px 13px; font-size:.85rem; }
+  .guide-shell { padding:16px 0 40px; }
+  .guide-frame { width:calc(100% - 16px); border-radius:10px; }
+  .guide-end { width:calc(100% - 16px); }
+  .nav-label-long { display:none; }
+}
+@media print { .topbar, .guide-head, .guide-end, .site-foot { display:none !important; } .guide-shell { padding:0; } .guide-frame { box-shadow:none; border:0; width:100%; } }
+
+.feature-bar { background:var(--paper-2); border-bottom:1px solid var(--line); }
+.feature-bar .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 0; font-size:.9rem; }
+.feature-intro { width:min(8.5in, calc(100% - 32px)); margin:30px auto 0; }
+.feature-intro .kicker { font-family:var(--sans); font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--amber-ink); }
+.feature-intro h1 { font-family:var(--serif); font-size:clamp(2rem, 4.5vw, 3rem); line-height:1.08; margin:6px 0 8px; color:var(--ink, inherit); }
+.feature-intro p.deck { font-family:var(--serif); font-style:italic; font-size:1.15rem; max-width:62ch; opacity:.88; }
+.feature-intro .feature-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.mag { margin-top: 8px; }
+.mag .sheet:first-child { margin-top: 22px; }
+.feature-shell { padding-bottom:40px; }
+
+/* magazine pages */
+@font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/Anton-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/Barlow-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow'; font-style: italic; font-weight: 400; font-display: swap; src: url('./fonts/Barlow-Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap; src: url('./fonts/Barlow-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/Barlow-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/Barlow-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/BarlowCondensed-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 500; font-display: swap; src: url('./fonts/BarlowCondensed-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/BarlowCondensed-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/BarlowCondensed-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/SourceSerifPro-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif Pro'; font-style: italic; font-weight: 400; font-display: swap; src: url('./fonts/SourceSerifPro-It.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/SourceSerifPro-Semibold.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif Pro'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/SourceSerifPro-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/DMSerifDisplay-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'DM Serif Display'; font-style: italic; font-weight: 400; font-display: swap; src: url('./fonts/DMSerifDisplay-Italic.ttf') format('truetype'); }
+.mag, .mag *, .mag *::before, .mag *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.mag, .mag { background: #fff; }
+.mag { font-family: 'Source Serif Pro', Georgia, serif; color: #262a26; font-size: 9.65pt; line-height: 1.34; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.mag .page { width: 8.5in; height: 11in; position: relative; overflow: hidden; background: #fbf7ed; break-after: page; page-break-after: always; }
+.mag .page:last-child { break-after: auto; page-break-after: auto; }
+.mag .inner { padding: 0 .45in; }
+.mag .top { background: #12352f; color: #fbf7ed; padding: .30in .45in .22in; }
+.mag .mast { display: flex; justify-content: space-between; align-items: center; font-family: 'Barlow Condensed', sans-serif; border-bottom: 1px solid rgba(251,247,237,.4); padding-bottom: .08in; margin-bottom: .15in; }
+.mag .mast .brand { font-family: 'Anton', sans-serif; font-size: 18pt; letter-spacing: .055em; line-height: 1; text-transform: uppercase; color: #f1c56e; }
+.mag .mast .meta { font-size: 9pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-align: right; line-height: 1.15; }
+.mag h1 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 65pt; line-height: .91; letter-spacing: .005em; text-transform: uppercase; white-space: nowrap; }
+.mag h1 span { color: #efae58; }
+.mag .deck { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 12pt; line-height: 1.25; margin-top: .11in; color: #f3eddf; }
+.mag .hero-row { display: flex; background: #12352f; }
+.mag .crop { position: relative; overflow: hidden; flex: none; }
+.mag .crop img { position: absolute; left: 0; width: 100%; display: block; }
+.mag .hero { width: 6.12in; height: 3.72in; }
+.mag .hero img { top: -.48in; }
+.mag .hero-side { flex: 1; color: #fbf7ed; padding: .18in .17in .16in .19in; display: flex; flex-direction: column; justify-content: space-between; }
+.mag .hero-side .label { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .13em; color: #f1c56e; font-weight: 700; font-size: 9pt; line-height: 1.1; }
+.mag .stat { border-top: 1px solid rgba(251,247,237,.25); padding-top: .07in; }
+.mag .stat b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 25pt; line-height: 1; }
+.mag .stat span { display: block; font-family: 'Barlow', sans-serif; font-size: 8pt; line-height: 1.15; margin-top: 2px; color: #e8e5d9; }
+.mag figcaption, .mag .caption { font-family: 'Barlow', sans-serif; font-size: 7.8pt; line-height: 1.22; color: #4e5148; }
+.mag .caption { padding: .06in .45in .13in; font-style: italic; }
+.mag h2 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 17pt; line-height: .98; color: #12352f; letter-spacing: .015em; font-weight: 700; margin: .12in 0 .07in; }
+.mag h2:first-child { margin-top: 0; }
+.mag h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 11.5pt; line-height: 1; text-transform: uppercase; color: #b4512b; font-weight: 700; margin: 0 0 .04in; letter-spacing: .025em; }
+.mag p { margin: 0 0 .075in; hyphens: auto; }
+.mag p:last-child { margin-bottom: 0; }
+.mag strong { font-weight: 650; }
+.mag .cols3 { column-count: 3; column-gap: .22in; column-rule: .5px solid #d8cfbc; }
+.mag .cols2 { column-count: 2; column-gap: .25in; }
+.mag .drop::first-letter { font-family: 'Anton', sans-serif; font-size: 43pt; line-height: .78; float: left; padding: .035in .06in 0 0; color: #b4512b; }
+.mag h2, .mag h3 { break-after: avoid; }
+.mag .footer { position: absolute; left: .45in; right: .45in; bottom: .25in; border-top: 1px solid #12352f; padding-top: .055in; display: flex; justify-content: space-between; font-family: 'Barlow Condensed', sans-serif; font-size: 8pt; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #12352f; }
+.mag .run { background: #12352f; color: #fbf7ed; padding: .27in .45in .17in; margin-bottom: .18in; }
+.mag .run .mast { margin-bottom: .12in; padding-bottom: .06in; }
+.mag .run .mast .brand { font-size: 12pt; }
+.mag .run h1 { font-size: 35pt; line-height: .95; }
+.mag .run .deck { font-size: 10.5pt; margin-top: .06in; }
+.mag .pull { background: #b4512b; color: #fffaf0; padding: .13in .22in; margin: .13in 0; }
+.mag .pull p { font-family: 'DM Serif Display', serif; font-size: 17.5pt; line-height: 1.08; margin: 0; hyphens: none; text-align: center; }
+.mag .feature { display: flex; gap: .22in; align-items: flex-start; margin-bottom: .13in; }
+.mag .feature figure { width: 4.55in; flex: none; }
+.mag .feature .photo2 { width: 4.55in; height: 3.18in; }
+.mag .feature .photo2 img { top: -.20in; }
+.mag .feature figcaption { margin-top: .045in; font-style: italic; }
+.mag .feature .side { flex: 1; }
+.mag .locgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .2in; }
+.mag .seasons { display: grid; grid-template-columns: 1fr 1fr; gap: .10in; }
+.mag .season { background: #f0e9d9; padding: .10in .12in .10in; border-top: 3px solid #12352f; }
+.mag .season h3 { display: flex; justify-content: space-between; align-items: baseline; color: #12352f; font-size: 13pt; margin-bottom: .045in; }
+.mag .season h3 span { font-family: 'Barlow', sans-serif; text-transform: none; letter-spacing: 0; font-size: 7.7pt; color: #9d4825; font-weight: 600; }
+.mag .season p { font-size: 9pt; line-height: 1.29; }
+.mag .spring { border-color: #6b8b45; }
+.mag .summer { border-color: #c58b2c; }
+.mag .fall { border-color: #b4512b; }
+.mag .winter { border-color: #3d6870; }
+.mag table { width: 100%; border-collapse: collapse; font-family: 'Barlow', sans-serif; font-size: 8.55pt; line-height: 1.2; }
+.mag th { background: #12352f; color: #fbf7ed; text-align: left; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .07em; font-size: 9pt; padding: .055in .08in; }
+.mag td { padding: .058in .08in; vertical-align: top; border-bottom: .6px solid #d6ccb8; }
+.mag tbody tr:nth-child(odd) td { background: #f1ebdd; }
+.mag td:first-child { width: 1.05in; font-weight: 700; color: #12352f; }
+.mag td:nth-child(2) { width: 3.18in; }
+.mag .two { display: grid; grid-template-columns: 1fr 1fr; gap: .22in; margin-top: .13in; }
+.mag .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .2in; margin-top: .13in; }
+.mag .box { padding: .11in .13in; }
+.mag .eight { background: #e9eee4; border-top: 3px solid #12352f; margin-top: .12in; display: grid; grid-template-columns: 1.45in 1fr; gap: .12in; align-items: center; }
+.mag .eight h2 { font-size: 19pt; margin: 0; }
+.mag .eight p { font-size: 9.15pt; line-height: 1.3; margin: 0; }
+.mag .trip { position: absolute; left: .45in; right: .45in; bottom: .53in; background: #12352f; color: #fbf7ed; padding: .13in .17in .14in; }
+.mag .trip-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(251,247,237,.3); padding-bottom: .06in; margin-bottom: .09in; }
+.mag .trip-head h2 { color: #f1c56e; margin: 0; font-size: 18pt; }
+.mag .trip-head span { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 9pt; }
+.mag .tripgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .18in; font-family: 'Barlow', sans-serif; font-size: 8.35pt; line-height: 1.23; }
+.mag .tripgrid h3 { color: #f1c56e; font-size: 9.5pt; margin-bottom: 2px; }
+.mag .tripgrid b { display: block; color: white; font-size: 9.7pt; line-height: 1.15; margin-bottom: 2px; }
+.mag .tripgrid p { margin: 0; hyphens: none; }
+.mag .small p { font-size: 9.05pt; line-height: 1.3; }
+.mag .sources { font-family: 'Barlow', sans-serif; font-size: 7pt; line-height: 1.2; color: #5b5d54; margin-top: .09in; hyphens: none; }
+.mag .top { padding: .22in .45in .14in; }
+.mag .top .mast { margin-bottom: .10in; padding-bottom: .055in; }
+.mag .mast .brand { font-size: 15pt; }
+.mag h1 { font-size: 54pt; }
+.mag .top .deck { font-size: 11pt; margin-top: .07in; }
+.mag .hero { width: 5.65in; height: 3.30in; }
+.mag .hero img { top: -.46in; }
+.mag .hero-side { padding: .13in .22in .13in .25in; }
+.mag .stat b { font-size: 22pt; }
+.mag .stat { padding-top: .04in; }
+.mag .caption { padding: .05in .45in .11in; }
+.mag { font-size: 9.15pt; line-height: 1.29; }
+.mag p { margin-bottom: .055in; }
+.mag h2 { font-size: 15pt; margin: .09in 0 .045in; }
+.mag .drop::first-letter { font-size: 35pt; line-height: .8; padding-top: .025in; }
+.mag .run { padding: .19in .45in .12in; margin-bottom: .14in; }
+.mag .run .mast { margin-bottom: .07in; padding-bottom: .04in; }
+.mag .run h1 { font-size: 30pt; }
+.mag .feature { gap: .20in; margin-bottom: .11in; }
+.mag .feature figure { width: 4.12in; }
+.mag .feature .photo2 { width: 4.12in; height: 2.65in; }
+.mag .feature .photo2 img { top: -.34in; }
+.mag .pull { padding: .09in .18in; margin: .11in 0; }
+.mag .pull p { font-size: 14.5pt; }
+.mag .seasons { gap: .08in; }
+.mag .season { padding: .09in .11in; }
+.mag .season h3 { font-size: 12.5pt; margin-bottom: .035in; }
+.mag .season p { font-size: 8.95pt; line-height: 1.28; }
+.mag .p3 { font-size: 9.65pt; line-height: 1.34; }
+.mag .p3 p { margin-bottom: .075in; }
+.mag .p3 .eight h2 { font-size: 19pt; }
+.mag .p3 .small p { font-size: 9.25pt; line-height: 1.33; }
+.mag .p3 .trip p { margin: 0; }
+.mag .p3 .eight p { font-size: 9.25pt; margin: 0; }
+.mag h1 { font-size: 62pt; }
+.mag .top .deck { font-size: 11.5pt; margin-top: .16in; }
+.mag .hero { width: 6.48in; height: 3.86in; }
+.mag .hero img { top: -.62in; }
+.mag .hero-side { padding: .13in .13in .13in .17in; }
+.mag .stat b { font-size: 21pt; }
+.mag { font-size: 9.65pt; line-height: 1.34; }
+.mag p { margin-bottom: .07in; }
+.mag h2 { font-size: 16.5pt; margin: .11in 0 .05in; }
+.mag .drop::first-letter { font-size: 40pt; line-height: .76; float:left; padding: .04in .07in 0 0; }
+.mag .feature figure { width: 4.75in; }
+.mag .feature .photo2 { position: static; width: 4.75in; height: auto; }
+.mag .feature .photo2 img { position: static; width: 100%; height: auto; }
+.mag .feature { margin-bottom: .15in; }
+.mag .pull { padding: .13in .20in; margin: .15in 0; }
+.mag .pull p { font-size: 16.5pt; }
+.mag .seasons { gap: .11in; }
+.mag .season { padding: .12in .13in; }
+.mag .season h3 { font-size: 13.5pt; margin-bottom: .05in; }
+.mag .season p { font-size: 9.45pt; line-height: 1.32; }
+.mag h3 { font-size: 12pt; }
+.mag td { padding: .085in .09in; font-size: 9pt; line-height: 1.27; }
+.mag .eight { padding: .15in .16in; margin-top: .16in; }
+.mag .p3 .eight p { font-size: 9.7pt; line-height: 1.36; }
+.mag .three { margin-top: .18in; }
+.mag .p3 .small p { font-size: 9.65pt; line-height: 1.37; }
+.mag .trip { padding: .16in .18in .17in; }
+.mag .tripgrid { font-size: 8.8pt; line-height: 1.28; }
+.mag h1 { font-size: 60pt; }
+.mag .top .deck { margin-top: .14in; }
+.mag .hero { width: 6.08in; height: 3.58in; }
+.mag .hero img { top: -.53in; }
+.mag .hero-side { padding: .13in .19in .13in .21in; }
+.mag { font-size: 9.4pt; line-height: 1.31; }
+.mag p { margin-bottom: .064in; }
+.mag h2 { font-size: 15.8pt; margin: .10in 0 .045in; }
+.mag h3 { font-size: 11.7pt; }
+.mag .feature figure { width: 4.43in; }
+.mag .feature .photo2 { width: 4.43in; }
+.mag .feature { margin-bottom: .12in; }
+.mag .pull { padding: .10in .20in; margin: .12in 0; }
+.mag .pull p { font-size: 15.5pt; }
+.mag .seasons { gap: .09in; }
+.mag .season { padding: .10in .12in; }
+.mag .season h3 { font-size: 13pt; margin-bottom: .04in; }
+.mag .season p { font-size: 9.2pt; line-height: 1.29; }
+.mag td { padding: .068in .09in; font-size: 8.8pt; line-height: 1.23; }
+.mag .eight { padding: .12in .15in; margin-top: .13in; }
+.mag .p3 .eight p { font-size: 9.4pt; line-height: 1.32; }
+.mag .three { margin-top: .15in; }
+.mag .p3 .small p { font-size: 9.3pt; line-height: 1.33; }
+.mag .trip { padding: .13in .17in .14in; }
+.mag .tripgrid { font-size: 8.5pt; line-height: 1.25; }
+.mag .trip-head span { white-space: nowrap; }
+.mag section.page:first-of-type .inner { font-size: 9.85pt; line-height: 1.37; }
+.mag section.page:first-of-type p { margin-bottom: .08in; }
+.mag section.page:first-of-type h2 { font-size: 16.5pt; margin-top: .12in; }
+.mag .top .deck { margin-top: .17in; }
+.mag .drop::first-letter { font-family: 'DM Serif Display', serif; font-size: 39pt; line-height: .72; padding: .035in .06in 0 0; }
+.mag .season { padding-top: .12in; padding-bottom: .12in; }
+.mag .feature { margin-bottom: .16in; }
+.mag .pull { margin-top: .15in; margin-bottom: .14in; }
+.mag section.page:first-of-type .inner { font-size: 9.55pt; line-height: 1.33; }
+.mag section.page:first-of-type p { margin-bottom: .068in; }
+.mag section.page:first-of-type h2 { font-size: 16pt; margin-top: .10in; }
+.mag .drop::first-letter { font-family: 'Anton', sans-serif; font-size: 36pt; line-height: .82; padding: .03in .065in 0 0; }
+.mag .top { padding: .22in .45in .15in; }
+.mag .top .mast { margin-bottom: .10in; padding-bottom: .055in; }
+.mag .mast .brand { font-size: 15pt; }
+.mag h1 { font-size: 60pt; }
+.mag .top .deck { font-size: 11.5pt; margin-top: .16in; }
+.mag .hero { width: 6.08in; height: 3.62in; }
+.mag .hero img { top: -.50in; }
+.mag .hero-side { padding: .13in .19in .13in .21in; }
+.mag .stat b { font-size: 21pt; }
+.mag .caption { padding: .05in .45in .11in; }
+.mag .p1 .inner { font-size: 9.5pt; line-height: 1.33; }
+.mag .p1 p { margin-bottom: .066in; }
+.mag .p1 h2 { font-size: 16pt; margin: .10in 0 .045in; }
+.mag .drop::first-letter { font-family: 'Anton', sans-serif; font-size: 36pt; line-height: .82; padding: .03in .065in 0 0; }
+.mag .run { padding: .19in .45in .12in; margin-bottom: .14in; }
+.mag .run .mast { margin-bottom: .07in; padding-bottom: .04in; }
+.mag .run h1 { font-size: 30pt; }
+.mag .feature { gap: .20in; margin-bottom: .15in; }
+.mag .feature figure { width: 4.55in; }
+.mag .feature .photo2 { position: static; width: 4.55in; height: auto; }
+.mag .feature .photo2 img { position: static; width: 100%; height: auto; }
+.mag .pull { padding: .10in .20in; margin: .14in 0; }
+.mag .pull p { font-size: 15.5pt; }
+.mag .seasons { gap: .09in; }
+.mag .season { padding: .11in .12in; }
+.mag .season h3 { font-size: 13pt; margin-bottom: .04in; }
+.mag .season p { font-size: 9.2pt; line-height: 1.29; }
+.mag h3 { font-size: 11.7pt; }
+.mag .p3 .feature.third { margin-bottom: .13in; }
+.mag .p3 .feature.third figure { width: 4.25in; }
+.mag .photo3 { position: static; width: 4.25in; height: auto; }
+.mag .photo3 img { position: static; width: 100%; height: auto; }
+.mag .p3 .side p { font-size: 9.3pt; line-height: 1.32; }
+.mag td { padding: .06in .09in; font-size: 8.7pt; line-height: 1.22; }
+.mag .eight { padding: .11in .15in; margin-top: .12in; }
+.mag .p3 .eight h2 { font-size: 19pt; }
+.mag .p3 .eight p { font-size: 9.3pt; line-height: 1.32; margin: 0; }
+.mag .three { margin-top: .14in; }
+.mag .p3 .small p { font-size: 9.15pt; line-height: 1.32; }
+.mag .trip { padding: .12in .17in .13in; }
+.mag .tripgrid { font-size: 8.3pt; line-height: 1.25; }
+.mag .tripgrid b.second { margin-top: 4px; }
+.mag .trip-head span { white-space: nowrap; }
+.mag .hero { width: 6.08in; height: 3.40in; }
+.mag .hero img { top: -.58in; }
+.mag .p1 .inner { font-size: 9.3pt; line-height: 1.31; }
+.mag .p1 p { margin-bottom: .06in; }
+.mag .p1 h2 { font-size: 15.5pt; margin: .09in 0 .04in; }
+.mag .p2 .feature figure, .mag .p2 .feature .photo2 { width: 4.25in; }
+.mag .p2 .feature { margin-bottom: .12in; }
+.mag .p2 .pull { margin: .12in 0; padding: .09in .2in; }
+.mag .p2 .season { padding: .09in .12in; }
+.mag .p2 .season p { font-size: 9.05pt; line-height: 1.28; }
+.mag .p3 .run { margin-bottom: .12in; }
+.mag .p3 .feature.third { margin-bottom: .11in; }
+.mag .p3 .feature.third figure, .mag .p3 .photo3 { width: 3.85in; }
+.mag .p3 td { padding: .05in .09in; }
+.mag .p3 .eight { margin-top: .10in; padding: .09in .15in; }
+.mag .p3 .three { margin-top: .11in; }
+.mag .p3 .small p { font-size: 9pt; line-height: 1.3; }
+.mag .p3 .run { padding-top: .16in; padding-bottom: .10in; margin-bottom: .11in; }
+.mag .p3 .run h1 { font-size: 27pt; }
+.mag .p3 .feature.third figure, .mag .p3 .photo3 { width: 3.35in; }
+.mag .p3 .feature.third { margin-bottom: .09in; }
+.mag .p3 td { padding: .042in .09in; font-size: 8.5pt; }
+.mag .p3 th { padding: .045in .08in; }
+.mag .p3 .eight { margin-top: .09in; padding: .08in .14in; }
+.mag .p3 .three { margin-top: .10in; }
+.mag .p3 .small p { font-size: 8.8pt; line-height: 1.28; }
+.mag .p3 .sources { margin-top: .07in; }
+.mag .p3 .trip { padding: .10in .17in .11in; }
+.mag .p3 .trip-head { padding-bottom: .045in; margin-bottom: .07in; }
+.mag .p3 .feature.third figure, .mag .p3 .photo3 { width: 3.75in; }
+.mag .p3 .photo3 { position: relative; height: 2.05in; overflow: hidden; }
+.mag .p3 .photo3 img { position: absolute; left: 0; top: -.42in; width: 100%; height: auto; }
+.mag .p3 .photo3 { height: 2.30in; }
+.mag .p3 .photo3 img { top: -.08in; }
+.mag .p3 .feature.third { margin-bottom: .06in; }
+.mag .p3 .eight { margin-top: .06in; padding: .06in .14in; }
+.mag .p3 .three { margin-top: .07in; }
+.mag .p3 .sources { margin-top: .05in; font-size: 6.6pt; }
+.mag .p3 .trip { bottom: .46in; }
+.mag .tripsrc { margin: .07in 0 0; padding-top: .05in; border-top: 1px solid rgba(251,247,237,.22); font-family: Barlow, sans-serif; font-size: 6.6pt; line-height: 1.25; color: rgba(251,247,237,.78); }
+.mag, .mag { background: #e6e0d2; }
+.mag { padding: 22px 0 30px; }
+.mag .sheet { width: min(8.5in, calc(100% - 20px)); margin: 0 auto 24px; container-type: inline-size; aspect-ratio: 8.5 / 11; overflow: hidden; box-shadow: 0 10px 30px rgba(20,48,42,.22); background: #fbf7ed; }
+.mag .sheet > .page { transform-origin: 0 0; transform: scale(calc(100cqw / 8.5in)); }</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap"><a class="back" href="../leesville-lake.html"><span aria-hidden="true">←</span> Leesville Lake Guide</a><nav class="topnav" aria-label="Site"><a class="btn btn-ghost" href="../pdfs/leesville-musky-feature.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="nav-label-long">Download Feature </span>PDF</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav></div></header>
+<div class="feature-bar"><div class="wrap">
+  <div class="crumbs"><a href="../index.html">Travel Guides</a><span class="sep">/</span><a href="../leesville-lake.html">Leesville Lake · Ohio</a><span class="sep">/</span><span>Feature Story</span></div>
+  <a class="btn btn-primary" href="../leesville-lake.html">Leesville Lake Travel Guide</a>
+</div></div>
+<main id="main" class="feature-shell">
+  <div class="feature-intro">
+    <div class="kicker">Stillwater Angler · Musky Feature · Leesville Lake, Ohio</div>
+    <h1>Forks Full of Teeth</h1>
+    <p class="deck">Two creek arms, clear water, and a 10-horsepower limit make Leesville Lake one of Ohio’s best places to meet a musky.</p>
+    <div class="feature-actions">
+      <a class="btn btn-primary" href="../pdfs/leesville-musky-feature.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
+      <a class="btn btn-ghost" href="../leesville-lake.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Leesville Lake Travel Guide</a>
+    </div>
+  </div>
+  <div class="mag">
+
+<div class="sheet"><section class="page p1">
+  <header class="top">
+    <div class="mast"><div class="brand">Stillwater Angler</div><div class="meta">Musky Feature &nbsp;•&nbsp; Leesville Lake, Ohio<br>Carroll County</div></div>
+    <h1>Forks Full <span>of Teeth</span></h1>
+    <p class="deck">Two creek arms, clear water, and a 10-horsepower limit make Leesville Lake one of Ohio’s best places to meet a musky.</p>
+  </header>
+  <div class="hero-row">
+    <div class="crop hero"><img src="./img/leesville-photo-golden.jpg" alt="Angler in an aluminum boat holding a long musky at golden hour"></div>
+    <div class="hero-side">
+      <div class="label">Leesville by the numbers</div>
+      <div class="stat"><b>1,000</b><span>acres at normal pool</span></div>
+      <div class="stat"><b>28</b><span>miles of shoreline</span></div>
+      <div class="stat"><b>10 HP</b><span>maximum motor size</span></div>
+      <div class="stat"><b>985</b><span>muskies stocked in 2025</span></div>
+    </div>
+  </div>
+  <div class="caption">Golden hour on calm water, with a musky stretched from hand to hand.</div>
+
+  <div class="inner cols3">
+    <p class="drop">The light goes gold and the pine-covered hills turn into dark shapes on the water. In an aluminum boat, a musky hangs level between two hands, long and silver. Evenings like this are why anglers keep coming back to Leesville Lake.</p>
+    <p>Leesville is small by reservoir standards, about 1,000 acres, but it has a big reputation. The Muskingum Watershed Conservancy District (MWCD) calls it one of Ohio’s top lakes for muskie fishing, and the 10-horsepower limit keeps the water quiet.</p>
+    <h2>A lake shaped like a C</h2>
+    <p>Leesville Dam was completed in October 1936, one of the flood-control dams built in the Muskingum watershed after the disastrous flood of 1913. It is an earth-fill dam 1,695 feet long and 74 feet high, set across McGuire Creek just below the place where its two forks join.</p>
+    <p>Those forks give the lake its shape. McGuire Creek forms the South Fork, the lower curve of the C. North Fork McGuire Creek and Bear Hole Run form the North Fork, which runs in from the northeast. The arms meet in the deep basin near the dam. Pines cover the surrounding hills, and because roads do not circle the lake, a boat is the best way to see it.</p>
+    <h2>Clear water, green weeds</h2>
+    <p>Leesville runs clearer than most Ohio reservoirs. Clear water lets sunlight reach deeper, and that helps underwater weeds grow. Those weed beds hold baitfish, and baitfish hold muskies. The fishing map shows the old creek channels winding through both arms, with depths of about 35 to 40 feet in the basin near the dam and much shallower water at the upper ends.</p>
+    <h2>Raised from Leesville’s own fish</h2>
+    <p>Muskies rarely reproduce well in Ohio’s reservoirs, so Leesville depends on stocking. Each April, ODNR crews capture muskies from Leesville itself, and the eggs are raised at the London and Kincaid state fish hatcheries. The young fish come back in September. MWCD reports that this stocking has happened almost every year since 1965, including 1,100 juveniles released at the North Fork Marina launch on September 19, 2023. A public stocking summary lists 985 muskies for Leesville in 2025.</p>
+    <h2>Know the limits</h2>
+    <p>Under Ohio’s fishing regulations for March 1, 2026, through February 28, 2027, Leesville has <strong>no minimum length for muskellunge</strong>, and the daily limit is <strong>one fish</strong>, counting muskellunge and tiger muskellunge together. Anglers 16 and older need an Ohio fishing license. Check ODNR before your trip, and release what you can.</p>
+  </div>
+  <div class="footer"><span>Stillwater Angler</span><span>Leesville Lake, Ohio</span><span>01</span></div>
+</section></div>
+
+<div class="sheet"><section class="page p2">
+  <header class="run">
+    <div class="mast"><div class="brand">Stillwater Angler</div><div class="meta">Where &amp; When</div></div>
+    <h1>Two Forks, <span>One Lake</span></h1>
+  </header>
+  <div class="inner">
+    <div class="feature">
+      <figure>
+        <div class="crop photo2"><img src="./img/leesville-photo-summer.jpg" alt="Angler in a sleeveless shirt holding a big musky under a blue summer sky"></div>
+        <figcaption>A summer musky, held high for a quick photo before release.</figcaption>
+      </figure>
+      <div class="side">
+        <h2>Launch on your fork</h2>
+        <p>MWCD lists two public boat-launch ramps, one at each marina. <strong>South Fork Marina</strong>, at 4131 Deer Road SW in Bowerston, sits on the south shore of the South Fork, close to the dam. It is the natural starting point for the dam basin and the South Fork arm.</p>
+        <p><strong>North Fork Marina</strong>, formerly Petersburg Marina, is at 2126 Azalea Road SW in Carrollton, on the north shore of the upper North Fork. Launch there to fish the North Fork without a long run.</p>
+        <h2>The dam basin</h2>
+        <p>The dam stands on the west side of the lake, just below where the forks meet. The fishing map shows 35 to 40 feet of water along this stretch, the deepest on the lake. Work the rocky shoreline and the points where the basin narrows into each arm, and troll the basin edges when fish move deeper in summer.</p>
+      </div>
+    </div>
+
+    <div class="locgrid">
+      <div>
+        <h3>The South Fork arm</h3>
+        <p>From the dam, the <strong>South Fork</strong> bends east past South Fork Marina. The map shows the old creek channel running down the middle, with depths of about 25 to 30 feet in the lower arm and 15 to 20 feet farther up. Follow the channel bends, and fish the points and small coves where shallow flats drop into the trough. Watch for the fish-attractor markers on the ODNR map.</p>
+      </div>
+      <div>
+        <h3>Where the forks meet</h3>
+        <p>North of the dam, the lake runs up to the junction of the two forks. The fishing map marks depths of 25 to 30 feet here, with a long arm branching west and the North Fork continuing northeast. Junctions like this collect bait, and the points on either side are natural ambush spots. Idle slowly through the narrow stretches and watch your sonar for channel edges.</p>
+      </div>
+      <div>
+        <h3>The North Fork arm</h3>
+        <p>The <strong>North Fork</strong> runs northeast past North Fork Marina and then turns east. Depths drop from about 20 feet in the middle of the arm to 10 feet and then 5 feet near the upper end, where the water spreads into shallow flats. Those upper flats warm early in spring and grow weeds in summer, which makes them good casting water for topwaters, bucktails, and gliders.</p>
+      </div>
+    </div>
+
+    <div class="pull"><p>Follow the shad. Where the baitfish go as the water warms and cools, the muskies follow.</p></div>
+
+    <h2>Four seasons on the forks</h2>
+    <div class="seasons">
+      <div class="season spring">
+        <h3>Spring <span>Late morning to midafternoon</span></h3>
+        <p>When the water reaches about 55 degrees, Leesville’s muskies turn on. They move shallow into warming bays with green weeds or wood, often in the upper ends of the lake, and may hold tight to shoreline cover or in 10 to 15 feet just off it. Cast or troll crankbaits in silver/black or firetiger, and give spawning fish room.</p>
+      </div>
+      <div class="season summer">
+        <h3>Summer <span>First light &amp; last light</span></h3>
+        <p>Summer produces the most reported musky catches in Ohio, but the fish can be tough in the heat. Early and late, throw topwaters and bucktails over weed flats and along edges. As the sun climbs, shad school near the thermocline, so fish the deeper outside weed lines, points, and basin edges, or troll crankbaits along them.</p>
+      </div>
+      <div class="season fall">
+        <h3>Fall <span>Morning through late afternoon</span></h3>
+        <p>In fall the pattern reverses, and shad move shallow again. Look for bait on weed edges, points, and the first drops off flats. As the water cools further, work larger baits more slowly: rubber baits, big jerkbaits, and crankbaits along channel edges and deeper points.</p>
+      </div>
+      <div class="season winter">
+        <h3>Winter <span>Late morning to afternoon</span></h3>
+        <p>While the lake stays open, winter muskies reward patience. Troll crankbaits slowly along the deeper channel edges and basin, or work a suspending jerkbait over deep breaks with long pauses. If ice forms, stay off it unless you know it is safe.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Stillwater Angler</span><span>Leesville Lake, Ohio</span><span>02</span></div>
+</section></div>
+
+<div class="sheet"><section class="page p3">
+  <header class="run">
+    <div class="mast"><div class="brand">Stillwater Angler</div><div class="meta">Baits, Gear &amp; Boat Sense</div></div>
+    <h1>Clear Water, <span>Long Follows</span></h1>
+  </header>
+  <div class="inner">
+    <div class="feature third">
+      <figure>
+        <div class="crop photo3"><img src="./img/leesville-photo-riprap.jpg" alt="Angler in a cap and glasses holding a musky beside a riprap shoreline"></div>
+        <figcaption>Big fish, big smile. Keep the fish supported and the photo short.</figcaption>
+      </figure>
+      <div class="side">
+        <h2>Built for clear water</h2>
+        <p>In clear water, muskies can see a lure from a long way off, and they often follow it all the way to the boat before deciding. That makes lure choice less about one magic bait and more about showing fish several looks: flash and vibration from bucktails, the glide of a jerkbait, the commotion of a topwater, and the steady wobble of a trolled crankbait.</p>
+        <p>Local anglers have long done well with crankbaits, Suick-style jerkbaits, and bright inline spinners. Change speed, size, or color before you change spots.</p>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Bait</th><th>Tie one of these</th><th>When and how</th></tr></thead>
+      <tbody>
+        <tr><td>Bucktails</td><td>Musky Mayhem Double Cowgirl or a 6- to 8-inch Mepps Musky Killer; black/nickel, chartreuse/white, or natural shad</td><td>A search bait from late spring through early fall. Keep it just above the weed tops. Burn it in warm water; slow-roll it in spring or after a cold front.</td></tr>
+        <tr><td>Jerkbaits &amp; gliders</td><td>9- or 10-inch Suick; 8- to 10-inch glider such as a Phantom Softail; perch, walleye, or firetiger</td><td>Spring and fall, over shallow flats and weed edges. Snap a jerkbait down and let it rise; sweep a glider side to side. Lengthen the pauses in cold water.</td></tr>
+        <tr><td>Topwaters</td><td>Top Raider or Pacemaker, roughly 7 to 8 inches; black, bone, or frog</td><td>Dawn, dusk, and overcast days from late spring through early fall, over the North Fork flats and weed pockets. Wait until you feel the fish before setting the hook.</td></tr>
+        <tr><td>Rubber</td><td>Musky Innovations Bull Dawg, 8 to 10 inches; walleye, white, or black/orange</td><td>Midday summer fish, deep fall points, and winter channel edges. Lift and let it fall, counting down to stay just above the weeds.</td></tr>
+        <tr><td>Trolling cranks</td><td>Rapala Super Shad Rap, or a deep-diving crankbait such as the Lee Sisson No. 41 Deep Diving Tickler; silver/black or firetiger</td><td>Spring through winter along weed edges, channel bends, and the dam basin. Start around 3 to 4 mph and slow to about 1.5 to 2.5 mph in cold water.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box eight">
+      <h2>Finish with<br>a figure-8</h2>
+      <p>Clear water means more follows, so never lift the lure early. As the bait nears the boat, bring it alongside without pausing, dip the rod tip into the water, and trace two wide, connected loops with smooth turns. Watch behind the lure. If a fish is there, keep turning and vary your speed to trigger the strike. Do this at the end of every cast.</p>
+    </div>
+
+    <div class="three small">
+      <div>
+        <h3>Tackle built for teeth</h3>
+        <p>Use an 8- to 9-foot heavy casting rod and a strong reel. Spool with 80- to 100-pound braid and add a 100- to 130-pound fluorocarbon or wire leader. Check the leader after every fish.</p>
+      </div>
+      <div>
+        <h3>A quick, careful release</h3>
+        <p>Land fish in a large rubber-mesh net, and unhook them in the water with long pliers. Support the fish horizontally for a quick photo, then hold it upright until it swims away. In very warm water, skip the photo.</p>
+      </div>
+      <div>
+        <h3>Small-boat advantage</h3>
+        <p>A 16-foot Jon boat with a 9.9 hp motor is right at home on Leesville. Launch on the fork you plan to fish, since the ramps are far apart. Wear a life jacket, carry spare fuel, and watch for stumps and weeds in the upper ends.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="trip">
+    <div class="trip-head"><h2>Trip Planning</h2><span>Basecamp: New Philadelphia, Ohio</span></div>
+    <div class="tripgrid">
+      <div><h3>Stay</h3><b>Best Western Dutch Valley Inn</b><p>161 Bluebell Drive SW<br>New Philadelphia, OH 44663<br>(330) 339-6500<br>About 18 miles, 30–35 minutes, to South Fork Marina. Oversized truck and RV parking suits trailers.</p></div>
+      <div><h3>Eat</h3><b>Texas Roadhouse</b><p>120 Bluebell Drive NW<br>New Philadelphia, OH 44663<br>(330) 339-8120<br>Across Bluebell Drive, a 4- to 5-minute walk from the hotel.</p></div>
+      <div><h3>Ramps &amp; bait</h3><b>South Fork Marina</b><p>4131 Deer Road SW, Bowerston · (740) 269-5371</p><b class="second">North Fork Marina</b><p>2126 Azalea Road SW, Carrollton · (330) 627-4270<br>Call ahead for seasonal hours.</p></div>
+    </div>
+    <p class="tripsrc">Sources: MWCD Leesville Lake information, maps, and muskellunge stocking article (2023); ODNR Leesville Lake Fishing Area and 2026–27 Ohio Fishing Regulations; Ohio Administrative Code 1501:31-13-08. Lure choices are general musky recommendations.</p>
+  </aside>
+  <div class="footer"><span>Stillwater Angler</span><span>Leesville Lake, Ohio</span><span>03</span></div>
+</section></div>
+
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Travel Guides · Musky fishing trips &amp; weekend getaways</span><span>Every guide includes a printable PDF · <a href="../index.html">All guides</a></span></div></footer>
+<script>
+(function(){
+  var fr = document.getElementById('featurePages');
+  function fit(){
+    try {
+      var d = fr.contentDocument; if (!d || !d.body) return;
+      fr.style.height = (d.documentElement.scrollHeight) + 'px';
+    } catch (e) {}
+  }
+  fr.addEventListener('load', function(){ fit(); setTimeout(fit, 400); setTimeout(fit, 1500); });
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { fr.addEventListener('load', function(){ try { new ResizeObserver(fit).observe(fr.contentDocument.body); } catch(e) {} }); }
+})();
+<\/script>
+<script>
+(function(){
+  var b=document.getElementById('themeToggle');
+  if(b){b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{localStorage.setItem('tg-theme',d);}catch(e){}});
+  b.setAttribute('aria-label','Toggle light or dark theme');}
+  var pills=document.querySelectorAll('.pill[data-filter]');
+  pills.forEach(function(p){p.addEventListener('click',function(){
+    var f=p.getAttribute('data-filter');
+    pills.forEach(function(q){q.setAttribute('aria-pressed', q===p?'true':'false');});
+    document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden = !(f==='all'||c.getAttribute('data-cat').split(/\s+/).includes(f));});
+  });});
+  // wrap wide tables so they scroll horizontally on small screens
+  var scrollers=[];
+  document.querySelectorAll('.guide-doc table').forEach(function(t){var w=document.createElement('div');w.className='table-scroll';t.parentNode.insertBefore(w,t);w.appendChild(t);scrollers.push(w);});
+  document.querySelectorAll('.guide-doc .map-container').forEach(function(m){scrollers.push(m);});
+  function hints(){scrollers.forEach(function(w){
+    var over=w.scrollWidth>w.clientWidth+2;
+    var h=w.previousElementSibling&&w.previousElementSibling.classList.contains('swipe-hint')?w.previousElementSibling:null;
+    if(over&&!h){h=document.createElement('div');h.className='swipe-hint';h.textContent='Swipe sideways to see the full '+(w.classList.contains('map-container')?'map':'table')+' →';w.parentNode.insertBefore(h,w);}
+    if(!over&&h){h.remove();}
+  });}
+  hints(); window.addEventListener('resize',hints);
+})();
+</script>
+</body>
+</html>
